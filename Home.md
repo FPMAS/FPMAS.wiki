@@ -6,4 +6,6 @@ For a brief description of the platform and installation instructions, see the [
 
 For the detailed FPMAS API reference, see the [online Doxygen documentation](https://fpmas.github.io/FPMAS/).
 
+# Table of contents
 
+- [get started](Get_Started.md)
