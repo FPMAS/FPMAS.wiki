@@ -246,7 +246,7 @@ int main(int argc, char** argv) {
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
 	{
-		DefaultModel<fpmas::synchro::HardSyncMode> model;
+		DefaultModel<HardSyncMode> model;
 	}
 	fpmas::finalize();
 }
