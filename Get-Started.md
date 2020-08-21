@@ -212,16 +212,20 @@ class :
 
 FPMAS_JSON_SET_UP(AGENT_TYPES)
 
+using fpmas::model::DefaultModel;
+using fpmas::model::AgentGroup;
+using fpmas::synchro::HardSyncMode;
+
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES);
 
 	fpmas::init(argc, argv);
 	{
 		// Instantiates a DefaultModel
-		fpmas::model::DefaultModel<fpmas::synchro::HardSyncMode> model;
+		DefaultModel<HardSyncMode> model;
 
 		// Build a new agent group
-		fpmas::api::model::AgentGroup& agent_group = model.buildGroup();
+		AgentGroup& agent_group = model.buildGroup();
 
 		// On each process, adds an agent of each type
 		agent_group.add(new Agent1);
