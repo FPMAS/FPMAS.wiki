@@ -265,7 +265,7 @@ agent_group.add(new Agent2);
 ```
 
 Then, an `AgentGroup` is created. Details about AgentGroups will be discussed
-in an other tutorial. For now, just consider it as a set of Agents to executed.
+in an other tutorial. For now, just consider it as a set of Agents to execute.
 One instance of each agent type is added to this group.
 Notice that this code **will be executed from all the cores**. In consequence,
 2 agents will be added **for each available core**.
@@ -286,6 +286,11 @@ Finally, the
 can be used to run 4 iterations of our model simulation.
 
 ##### Output
+Build the project, and run it using :
+```
+mpiexec -n 2 ./fpmas-get-started
+```
+
 A possible output for two processes might look like this :
 ```
 [Agent1] Agent [0:0] acts from proc 0
