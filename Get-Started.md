@@ -154,15 +154,15 @@ We can now implement our agents behaviors in `src/agents.cpp` :
 
 void Agent1::act() {
 	std::cout 
-		<< "[Agent1] Agent " << this->node()->getId()
-		<< " acts from proc " << this->graph()->getMpiCommunicator().getRank()
+		<< "[Agent1][Step " << this->model()->runtime().currentDate() << "] Agent " << this->node()->getId()
+		<< " acts from proc " << this->model()->graph().getMpiCommunicator().getRank()
 		<< std::endl;
 }
 
 void Agent2::act() {
-	std::cout 
-		<< "[Agent2] Agent " << this->node()->getId()
-		<< " acts from proc " << this->graph()->getMpiCommunicator().getRank()
+	std::cout
+		<< "[Agent2][Step " << this->model()->runtime().currentDate() << "] Agent " << this->node()->getId()
+		<< " acts from proc " << this->model()->graph().getMpiCommunicator().getRank()
 		<< std::endl;
 }
 ```
@@ -293,20 +293,33 @@ mpiexec -n 2 ./fpmas-get-started
 
 A possible output for two processes might look like this :
 ```
-[Agent1] Agent [0:0] acts from proc 0
-[Agent2] Agent [0:1] acts from proc 0
-[Agent1] Agent [1:0] acts from proc 1
-[Agent2] Agent [1:1] acts from proc 1
-[Agent2] Agent [0:1] acts from proc 0
-[Agent1] Agent [0:0] acts from proc 0
-[Agent1] Agent [0:0] acts from proc 0
-[Agent2] Agent [0:1] acts from proc 0
-[Agent1] Agent [0:0] acts from proc 0
-[Agent2] Agent [0:1] acts from proc 0
-[Agent2] Agent [1:1] acts from proc 1
-[Agent1] Agent [1:0] acts from proc 1
-[Agent1] Agent [1:0] acts from proc 1
-[Agent2] Agent [1:1] acts from proc 1
-[Agent1] Agent [1:0] acts from proc 1
-[Agent2] Agent [1:1] acts from proc 1
+[Agent1][Step 0] Agent [0:0] acts from proc 0
+[Agent2][Step 0] Agent [0:1] acts from proc 0
+[Agent1][Step 0] Agent [1:0] acts from proc 1
+[Agent2][Step 0] Agent [1:1] acts from proc 1
+[Agent2][Step 1] Agent [0:1] acts from proc 0
+[Agent1][Step 1] Agent [0:0] acts from proc 0
+[Agent2][Step 1] Agent [1:1] acts from proc 1
+[Agent1][Step 1] Agent [1:0] acts from proc 1
+[Agent1][Step 2] Agent [0:0] acts from proc 0
+[Agent2][Step 2] Agent [0:1] acts from proc 0
+[Agent1][Step 3] Agent [0:0] acts from proc 0
+[Agent2][Step 3] Agent [0:1] acts from proc 0
+[Agent1][Step 2] Agent [1:0] acts from proc 1
+[Agent2][Step 2] Agent [1:1] acts from proc 1
+[Agent1][Step 3] Agent [1:0] acts from proc 1
+[Agent2][Step 3] Agent [1:1] acts from proc 1
 ```
+
+Or, splitting outputs by proc :
+
+| Proc 0                                          | Proc 1                                        |
+|-------------------------------------------------|-----------------------------------------------|
+| `[Agent1][Step 0] Agent [0:0] acts from proc 0` | `[Agent1][Step 0] Agent [1:0] acts from proc 1` |
+| `[Agent2][Step 0] Agent [0:1] acts from proc 0` | `[Agent2][Step 0] Agent [1:1] acts from proc 1` |
+| `[Agent2][Step 1] Agent [0:1] acts from proc 0` | `[Agent2][Step 1] Agent [1:1] acts from proc 1` |
+| `[Agent1][Step 1] Agent [0:0] acts from proc 0` | `[Agent1][Step 1] Agent [1:0] acts from proc 1` |
+| `[Agent1][Step 2] Agent [0:0] acts from proc 0` | `[Agent1][Step 2] Agent [1:0] acts from proc 1` |
+| `[Agent2][Step 2] Agent [0:1] acts from proc 0` | `[Agent2][Step 2] Agent [1:1] acts from proc 1` |
+| `[Agent1][Step 3] Agent [0:0] acts from proc 0` | `[Agent1][Step 3] Agent [1:0] acts from proc 1` |
+| `[Agent2][Step 3] Agent [0:1] acts from proc 0` | `[Agent2][Step 3] Agent [1:1] acts from proc 1` |
