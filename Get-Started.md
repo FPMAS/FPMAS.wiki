@@ -326,3 +326,6 @@ Or, splitting outputs by proc :
 | `[Agent2][Step 2] Agent [0:1] acts from proc 0` | `[Agent2][Step 2] Agent [1:1] acts from proc 1` |
 | `[Agent1][Step 3] Agent [0:0] acts from proc 0` | `[Agent1][Step 3] Agent [1:0] acts from proc 1` |
 | `[Agent2][Step 3] Agent [0:1] acts from proc 0` | `[Agent2][Step 3] Agent [1:1] acts from proc 1` |
+
+# Next steps
+- Complex Agent serialization : [[Agent Serialization]]
