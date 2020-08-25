@@ -1,0 +1,23 @@
+\documentclass[tikz]{standalone}
+
+\input{../../tikz_set.tex}
+
+\begin{document}
+		\begin{tikzpicture}[proc_subfig]
+			% PROC 0
+			\draw (0,0) node[cell](c0) {$C_{1}$};
+			\draw (3,0) node[cell](c1) {$C_{2}$};
+			\draw (6,0) node[ghost_cell](c2) {$C_{3}$};
+			\draw[cell_link] (c0) -- (c1);
+			\draw[ghost_cell_link] (c1) -- (c2);
+
+			\draw (0, 2) node[object](o0) {$O_{1}$};
+			\draw[location_link] (o0) -- (c0);
+
+			\draw (2.5, 2) node[ghost_agent](a1) {$A_{1}$};
+			\draw[ghost_location_link] (a1) -- (c1);
+
+
+			\draw[ghost_perception] (a1) -- (o0);
+		\end{tikzpicture}
+\end{document}

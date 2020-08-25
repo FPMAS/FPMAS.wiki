@@ -1,0 +1,44 @@
+\tikzset{
+	% proc subfig style
+	proc_subfig/.style={scale=0.45,every node/.style={scale=0.6}},
+	%cell
+	cell/.style={
+		minimum width=1cm,
+		minimum height=1cm,
+		draw,
+		color=red,
+		thick,
+		rounded corners
+	},
+	ghost_cell/.style={
+		minimum width=1cm,
+		minimum height=1cm,
+		draw,
+		dashed,
+		color=red,
+		thick,
+		rounded corners
+	},
+	%cell link
+	cell_link/.style={<->,red,thick},
+	ghost_cell_link/.style={<->,dashed,red,thick},
+	%agent
+	agent/.style={draw,circle,color=blue},
+	ghost_agent/.style={draw,dashed,circle,color=blue},
+	%location link
+	location_link/.style={->,black,thick},
+	ghost_location_link/.style={->,dashed,black,thick},
+	%movable to link
+	movable_to_link/.style={->,violet,thick},
+	ghost_movable_to_link/.style={->,dashed,violet!50,thick},
+	% object
+	object/.style={draw,thick},
+	ghost_object/.style={dashed,draw,thick},
+	% perception link
+	perception/.style={->,green!50!black,thick},
+	perceivable_from_link/.style={->,teal,thick},
+	%perceivable from link
+	ghost_perceivable_from_link/.style={->,dashed,teal,thick},
+	ghost_perception/.style={->,dashed,green!50!black,thick},
+}
+

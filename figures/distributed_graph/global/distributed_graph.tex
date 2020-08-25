@@ -1,0 +1,76 @@
+\documentclass[tikz]{standalone}
+
+\usepackage{tikz}
+
+\tikzset{
+	%cell
+	cell/.style={
+		minimum width=1cm,
+		minimum height=1cm,
+		draw,
+		color=red,
+		thick,
+		rounded corners
+	},
+	ghost_cell/.style={
+		minimum width=1cm,
+		minimum height=1cm,
+		draw,
+		dashed,
+		color=red,
+		thick,
+		rounded corners
+	},
+	%cell link
+	cell_link/.style={<->,red,thick},
+	ghost_cell_link/.style={<->,dashed,red,thick},
+	%agent
+	agent/.style={draw,circle,color=blue},
+	ghost_agent/.style={draw,dashed,circle,color=blue},
+	%location link
+	location_link/.style={->,black,thick},
+	ghost_location_link/.style={->,dashed,black,thick},
+	%movable to link
+	movable_to_link/.style={->,violet,thick},
+	ghost_movable_to_link/.style={->,dashed,violet!50,thick},
+	% object
+	object/.style={draw,thick},
+	ghost_object/.style={dashed,draw,thick},
+	% perception link
+	perception/.style={->,green!50!black,thick},
+	perceivable_from_link/.style={->,teal,thick},
+	%perceivable from link
+	ghost_perceivable_from_link/.style={->,dashed,teal,thick},
+	ghost_perception/.style={->,dashed,green!50!black,thick},
+}
+
+\begin{document}
+	\begin{tikzpicture}[]
+        \draw (0,0) node[cell](c0) {$C_{1}$};
+		\draw (3,0) node[cell](c1) {$C_{2}$};
+		\draw (6,0) node[cell](c2) {$C_{3}$};
+		\draw (9,0) node[cell](c3) {$C_{4}$};
+		\draw[cell_link] (c0) -- (c1);
+		\draw[cell_link] (c1) -- (c2);
+		\draw[cell_link] (c2) -- (c3);
+
+		\draw (0, 2) node[object](o0) {$O_{1}$};
+		\draw[location_link] (o0) -- (c0);
+
+		\draw (2.5, 2) node[agent](a1) {$A_{1}$};
+		\draw[location_link] (a1) -- (c1);
+
+		\draw (5, 3) node[object](o1) {$O_{2}$};
+		\draw[location_link] (o1) -- (c2);
+
+		\draw (6.5, 2) node[object](o2) {$O_{3}$};
+		\draw[location_link] (o2) -- (c2);
+
+		\draw (9.5, 2) node[object](o3) {$O_{4}$};
+		\draw[location_link] (o3) -- (c3);
+
+		\draw[perception] (a1) -- (o0);
+		\draw[perception] (a1) -- (o1);
+		\draw[perception] (a1) -- (o2);
+	\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz]{standalone}
+
+\input{../../tikz_set.tex}
+
+\begin{document}
+	\begin{tikzpicture}[proc_subfig]
+		\draw (6,0) node[ghost_cell](c2) {$C_{3}$};
+		\draw (9,0) node[cell](c3) {$C_{4}$};
+		\draw[ghost_cell_link] (c2) -- (c3);
+
+		\draw (9.5, 2) node[object](o3) {$O_{4}$};
+		\draw[location_link] (o3) -- (c3);
+
+	\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[margin=5mm]{standalone}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\begin{document}
+\begin{minipage}{15cm}
+\begin{minipage}{15cm}
+	\includegraphics[width=15cm]{global/distributed_graph.pdf}
+	\captionof{figure}{Global Graph example}
+\end{minipage}
+\vspace{10mm}
+
+\begin{minipage}{15cm}
+	\captionsetup{type=figure}
+	\subcaptionbox{Proc 0}[.49\textwidth][b]{
+		\centering
+		\includegraphics[width=.4\textwidth]{distributed/fig_a/fig_a.pdf}
+	}
+	\hfill
+	\subcaptionbox{Proc 1}[.49\textwidth][b]{
+		\centering
+		\includegraphics[width=.4\textwidth]{distributed/fig_b/fig_b.pdf}
+	}
+	\subcaptionbox{Proc 2}[.49\textwidth][b]{
+		\vspace{5mm}
+		\centering
+		\includegraphics[width=.4\textwidth]{distributed/fig_c/fig_c.pdf}
+	}
+	\hfill
+	\subcaptionbox{Proc 3}[.49\textwidth][b]{
+		\centering
+		\includegraphics[width=.25\textwidth]{distributed/fig_d/fig_d.pdf}
+	}
+	\setcounter{figure}{1}
+	\captionof{figure}{Distributed Graph example}
+\end{minipage}
+\end{minipage}
+
+\end{document}
