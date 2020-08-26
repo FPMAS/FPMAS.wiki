@@ -9,5 +9,8 @@ For the detailed FPMAS API reference, see the [online Doxygen documentation](htt
 # Table of contents
 
 - [[Get Started]]
-- [[Distributed Graph]]
 - [[Agent Serialization]]
+- [[Distributed Graph]]
+  - [[Distributed Graph Structure]]
+  - [[Dynamic Distributed Graph Management]]
+  - [[Data Synchronisation]]

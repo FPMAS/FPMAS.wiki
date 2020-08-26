@@ -116,8 +116,8 @@ This allows to apply generic algorithms to the incoming neighbors of `C3` and
 to work with the data of the corresponding nodes, **independently of the
 current Graph distribution**.
 
-# Data Access
+# Next Step 
 
-However, the DistributedGraph structure on its own is not enough to safely
-access `DISTANT` nodes' data (for example to perform READ and WRITE operations).
-Solving this issue is the purpose of Graph Synchronization techniques.
+FPMAS allows the `DistributedGraph` to be built at runtime : nodes and edges
+can be dynamically created and destroyed during the simulation. To learn what
+operations are allowed, see the [[Dynamic Distributed Graph Management]] guide.

@@ -340,3 +340,12 @@ Agent data across processors.
 
 Also notice the automatically generated `type` fields of the generated JSON :
 in this example, `0` corresponds to `Agent1` and `1` corresponds to `Agent2`.
+
+# Next Step
+
+Our Agents are still very simple, since they can't interact or communicate
+with others.
+
+In order to create relations between Agents, read the [[Distributed Graph]]
+guide to understand how FPMAS represents Agents and how this allow them to
+interact.

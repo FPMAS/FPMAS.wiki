@@ -327,5 +327,10 @@ Or, splitting outputs by proc :
 | `[Agent1][Step 3] Agent [0:0] acts from proc 0` | `[Agent1][Step 3] Agent [1:0] acts from proc 1` |
 | `[Agent2][Step 3] Agent [0:1] acts from proc 0` | `[Agent2][Step 3] Agent [1:1] acts from proc 1` |
 
-# Next steps
-- Complex Agent serialization : [[Agent Serialization]]
+# Next step
+Our trivial agents are currently limited, and a real model will generally need
+more complex Agents with data fields and methods.
+
+See the [[Agent Serialization]] tutorial to learn how FPMAS transmit Agents
+across processors and how to define serialization rules for user-defined
+Agents.
