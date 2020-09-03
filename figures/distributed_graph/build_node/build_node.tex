@@ -1,0 +1,22 @@
+%! TEX program = lualatex
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,graphs,graphdrawing}
+\usegdlibrary{force}
+
+\begin{document}
+\begin{tikzpicture}
+\graph [
+				random seed=10,
+				spring layout,
+				node distance=1.5cm,
+				nodes={draw,circle,dashed},
+				edges={dashed}] {
+				1 -> {2[solid]};
+				2 -> {3, 4};
+				0 -> {2};
+				6[green,solid];
+			};
+\end{tikzpicture}
+\end{document}
