@@ -49,7 +49,7 @@ is.
 
 An example is provided on the figure below :
 ![Distributed Graph
-Example](figures/distributed_graph/distributed_graph_example-1.png)
+Example](figures/distributed_graph/distributed/distributed_graph_example-1.png)
 
 The Global Graph is theoretical, and is not concretely represented within the
 program. However, this graph is **distributed** on 4 processes, and each one is

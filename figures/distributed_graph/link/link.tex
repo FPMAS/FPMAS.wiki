@@ -1,0 +1,25 @@
+%! TEX program = lualatex
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,graphs,graphdrawing}
+\usegdlibrary{force}
+
+\begin{document}
+\begin{tikzpicture}
+\graph [
+				random seed=10,
+				spring layout,
+				node distance=1.5cm,
+				nodes={draw,circle,dashed},
+				edges={dashed}] {
+				"$n_1$" -> {"$n_2$"[solid]};
+				"$n_2$" -> {"$n_3$", "$n_4$"};
+				"$n_0$" -> {"$n_2$"};
+				"$n_0$" <->[green,dashed] "$n_1$";
+				"$n_1$" <->[green,dashed] "$n_4$";
+				"$n_0$" <->[green,dashed] "$n_3$";
+				"$n_4$" <->[green,dashed] "$n_3$";
+			};
+\end{tikzpicture}
+\end{document}

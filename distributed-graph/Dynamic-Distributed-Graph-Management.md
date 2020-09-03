@@ -12,10 +12,10 @@ follow certain rules.
 The [Distributed
 Graph](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html)
 provides 4 functions to dynamically manage the nodes and edges :
-- [buildNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#ad9a7ca58d53e04a42d3a977f3c30e7ac)
-- [removeNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27)
 - [link()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#aef8d1101909c65ef27ce861ff9dd1907)
+- [buildNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#ad9a7ca58d53e04a42d3a977f3c30e7ac)
 - [unlink()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#adbd6818d91cea7a3a4856aed08a42527)
+- [removeNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27)
 
 # Scope of dynamic graph management operations
 
@@ -45,10 +45,38 @@ from a given **LOCAL** node of the graph. A good practice is to always consider
 that the node from which operations are applied is **alone on his process**,
 since it is the most extreme distribution case. **All** operations allowed in
 this context correspond to operation allowed in **any distribution**. The
-schemes presented in the next sections are built according to this principle.
+figures presented in the next sections are built according to this principle.
 
 In terms of Agent, we can consider that each Agent is allowed to apply dynamic
 graph management operations within its direct neighborhood.
+
+# Link
+
+The
+[link()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html)
+operation can be used to create an edge between two nodes on a given _layer_.
+The layer parameter is an edge attribute that simplify edge queries, for
+example thanks to
+[Node::getIncomingEdges(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a8816bc5dc1e545e2d589fd5d2c0f97a7),
+[Node::getOutgoingEdges(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#aafbeca54045bda9a0b5e066d7f887544),
+[Node::inNeighbors(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a87acf4a8a81c45dcb6e79fe15595c5cc)
+and
+[Node::outNeighbors(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#afe764c113721a3d31fa9aa6d700fe3c6)
+methods.
+
+## Scope
+Considering a task `t` bound to node `n`, `t` can safely create edges **within the direct
+neighborhood of n**. In other term, it's possible to link `n` to its neighbors
+(for example to add edges on different layers), and to link any pair of `n`'s neighbors.
+
+## Figure
+This rules can easily be deduced if we assume that `n` is alone on its process
+: 
+
+![Link Figure](figures/distributed_graph/link/link-1.png)
+
+Green arrows represent edges that can be created from node `2`. Obviously,
+edges could also be created between `0`/`4` and `1`/`3`.
 
 # Build node
 
@@ -58,23 +86,27 @@ operation. Indeed, this operation does not directly require any interaction
 with distant processes, since the node is created as a `LOCAL` node without any
 links.
 
-However, it requires to [link](#Link) the node **before** the next
+However, it requires to [link](#link) the node **before** the next
 [DistributedGraph::balance()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a9b1c16fc31c0fbc8915be7a69707b937)
 call. Otherwise, the node might migrate and keep orphan. To simplify, it is
 recommended to perform link operations before the next
 [DistributedGraph::synchronize()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#acf23a48ac7af373c0d92b7dd50764da9)
 call to avoid any ambiguous or unexpected behavior.
 
-Considering that a node `n2` has been _built_ from a node `n1` (so it is assumed that `n1` and
-`n2` are `LOCAL`), it is safe to link `n1` to `n2` and any neighbor of
-`n2`. Indeed, assuming that `n2` was alone on his process, as represented in
-the following figures, it is clear that all those nodes are necessarily
-represented on the same process.
+## Scope
+Considering that a node `n2` has been _built_ from a task `t` bound to node
+`n1` (so it is assumed that `n1` and `n2` are `LOCAL`), `t` can safely link
+`n1` to `n2` and any neighbor of `n2`.
 
-![Build Node Scheme](figures/distributed_graph/build_node/build_node-1.png)
+## Figure
+Assuming that `n2` was alone on his process, as represented in the following
+figure, it is clear that all those nodes are necessarily represented on the
+same process.
 
-In this example, node `6`, built from node `2`, can be linked to `0`, `1`, `2`,
-`3` and `4`, whatever the distribution is.
+![Build Node Figure](figures/distributed_graph/build_node/build_node-1.png)
+
+In this example, node `n6`, built from node `n2`, can be linked to `n0`, `n1`, `n2`,
+`n3` and `n4`, whatever the distribution is.
 
 #### Example
 ```cpp
@@ -88,8 +120,38 @@ for(auto node : node_6->outNeighbors()) {
 }
 ```
 
-# Next Step
+# Unlink
 
+The
+[unlink()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#adbd6818d91cea7a3a4856aed08a42527)
+operation can be used to remove an edge from the global graph.
+
+## Scope
+Considering a task `t` bound to node `n`, `t` can safely unlink incoming and
+outgoing edges of `n`.
+
+## Figure
+This rule can easily be deduced if we assume that `n` is alone on its process,
+since those edges would be the only ones represented on the process : 
+
+![Unlink Figure](figures/distributed_graph/unlink/unlink-1.png)
+
+# Remove node
+The
+[removeNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27)
+operation can be used to remove a node from the global graph.
+
+## Scope
+Considering a task `t` bound to node `n`, `t` can safely remove any node of the
+direct neighborhood of `n`. Notice that `t` is currently not allowed to remove
+`n` itself.
+
+## Figure
+This rule can easily be deduced if we assume that `n` is alone on its process :
+
+![Remove Node Figure](figures/distributed_graph/remove_node/remove_node-1.png)
+
+# Next Step
 
 The [[Distributed Graph]] structure and its dynamic management are not enough
 to safely access `DISTANT` nodes' data (for example to perform READ and WRITE
