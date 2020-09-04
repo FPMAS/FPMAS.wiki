@@ -108,17 +108,11 @@ same process.
 In this example, node `n6`, built from node `n2`, can be linked to `n0`, `n1`, `n2`,
 `n3` and `n4`, whatever the distribution is.
 
-#### Example
-```cpp
-auto node_2 = graph.getNode({0, 2});
-auto node_6 = graph.buildNode();
-graph.link(node_2, node_6, LAYER);
-
-// Links node_2 to node_3 and node_4
-for(auto node : node_6->outNeighbors()) {
-	graph.link(node_2, node, LAYER);
-}
-```
+## Example
+A complete working example is available in the [fpmas-examples
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+with the [fpmas-build-node
+target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#build-node).
 
 # Unlink
 
