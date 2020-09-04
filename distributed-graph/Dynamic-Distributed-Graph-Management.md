@@ -78,6 +78,12 @@ This rules can easily be deduced if we assume that `n` is alone on its process
 Green arrows represent edges that can be created from node `2`. Obviously,
 edges could also be created between `0`/`4` and `1`/`3`.
 
+## Example
+A complete working example is available in the [fpmas-examples
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+with the [fpmas-link 
+target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#link).
+
 # Build node
 
 The simplest and safest operation is the
