@@ -136,6 +136,13 @@ since those edges would be the only ones represented on the process :
 
 ![Unlink Figure](figures/distributed_graph/unlink/unlink-1.png)
 
+## Example
+A complete working example is available in the [fpmas-examples
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+with the [fpmas-unlink 
+target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#unlink).
+
+
 # Remove node
 The
 [removeNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27)
@@ -150,6 +157,13 @@ direct neighborhood of `n`. Notice that `t` is currently not allowed to remove
 This rule can easily be deduced if we assume that `n` is alone on its process :
 
 ![Remove Node Figure](figures/distributed_graph/remove_node/remove_node-1.png)
+
+## Example
+A complete working example is available in the [fpmas-examples
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+with the [fpmas-remove-node 
+target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#remove-node).
+
 
 # Next Step
 
