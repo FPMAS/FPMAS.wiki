@@ -9,34 +9,33 @@ However, because of the distributed nature of the graph and the existence of
 follow certain rules.
 
 # Available operations
-The [Distributed
-Graph](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html)
+The [`DistributedGraph`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html)
 provides 4 functions to dynamically manage the nodes and edges :
-- [Link](#link) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#aef8d1101909c65ef27ce861ff9dd1907))
-- [BuildNode](#build-node) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#ad9a7ca58d53e04a42d3a977f3c30e7ac))
-- [Unlink](#unlink) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#adbd6818d91cea7a3a4856aed08a42527))
-- [RemoveNode](#remove-node) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27))
+- [`LINK`](#link) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#aef8d1101909c65ef27ce861ff9dd1907))
+- [`BUILD_NODE`](#build-node) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#ad9a7ca58d53e04a42d3a977f3c30e7ac))
+- [`UNLINK`](#unlink) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#adbd6818d91cea7a3a4856aed08a42527))
+- [`REMOVE_NODE`](#remove-node) ([API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27))
 
 # Scope of dynamic graph management operations
 
 In practice, those operations can be applied to **any** `DISTANT` or `LOCAL` node or edge contained
 in the local `DistributedGraph`, i.e. any node or edge returned by
-[Graph::getNodes()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Graph.html#ada2efbce22b3deab22818abcd6fd1d52)
+[`Graph::getNodes()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Graph.html#ada2efbce22b3deab22818abcd6fd1d52)
 and
-[Graph::getEdges()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Graph.html#ac2f167255bd606a932823a0051953ef7)
+[`Graph::getEdges()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Graph.html#ac2f167255bd606a932823a0051953ef7)
 methods.
 
 However, it is **generally not safe** to implement a model relying on this
-base, since the behavior of the mode is assumed to be **distribution
+base, since the behavior of the model is assumed to be **distribution
 independent**. Indeed, nodes and edges returned by the previously mentioned
 methods are **completely distribution dependent**.
 
 Nevertheless, nodes and edges returned by the
-[Node::getIncomingEdges()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#abfeb653bff18ab0f69b3fd11a18f9138),
-[Node::getOutgoingEdges()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a9686c2e06df3f4a8866bb521fb238ece),
-[Node::inNeighbors()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a87acf4a8a81c45dcb6e79fe15595c5cc)
+[`Node::getIncomingEdges()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#abfeb653bff18ab0f69b3fd11a18f9138),
+[`Node::getOutgoingEdges()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a9686c2e06df3f4a8866bb521fb238ece),
+[`Node::inNeighbors()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a87acf4a8a81c45dcb6e79fe15595c5cc)
 and
-[Node::outNeighbors()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a190df8c997cbef3d37c7bb9bc440eff0)
+[`Node::outNeighbors()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a190df8c997cbef3d37c7bb9bc440eff0)
 methods of a **LOCAL** node **are** distribution independent, according to the rules described in
 [[Distributed-Graph-Structure]].
 
@@ -53,15 +52,15 @@ graph management operations within its direct neighborhood.
 # Link
 
 The
-[link()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html)
+[`link()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html)
 operation can be used to create an edge between two nodes on a given _layer_.
 The layer parameter is an edge attribute that simplify edge queries, for
 example thanks to
-[Node::getIncomingEdges(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a8816bc5dc1e545e2d589fd5d2c0f97a7),
-[Node::getOutgoingEdges(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#aafbeca54045bda9a0b5e066d7f887544),
-[Node::inNeighbors(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a87acf4a8a81c45dcb6e79fe15595c5cc)
+[`Node::getIncomingEdges(LayerId)`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a8816bc5dc1e545e2d589fd5d2c0f97a7),
+[`Node::getOutgoingEdges(LayerId)`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#aafbeca54045bda9a0b5e066d7f887544),
+[`Node::inNeighbors(LayerId)`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#a87acf4a8a81c45dcb6e79fe15595c5cc)
 and
-[Node::outNeighbors(LayerId)](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#afe764c113721a3d31fa9aa6d700fe3c6)
+[`Node::outNeighbors(LayerId)`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1Node.html#afe764c113721a3d31fa9aa6d700fe3c6)
 methods.
 
 ## Scope
@@ -87,16 +86,16 @@ target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#link).
 # Build node
 
 The simplest and safest operation is the
-[buildNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#ad9a7ca58d53e04a42d3a977f3c30e7ac)
+[`buildNode()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#ad9a7ca58d53e04a42d3a977f3c30e7ac)
 operation. Indeed, this operation does not directly require any interaction
 with distant processes, since the node is created as a `LOCAL` node without any
 links.
 
 However, it requires to [link](#link) the node **before** the next
-[DistributedGraph::balance()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a9b1c16fc31c0fbc8915be7a69707b937)
+[`DistributedGraph::balance()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a9b1c16fc31c0fbc8915be7a69707b937)
 call. Otherwise, the node might migrate and keep orphan. To simplify, it is
 recommended to perform link operations before the next
-[DistributedGraph::synchronize()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#acf23a48ac7af373c0d92b7dd50764da9)
+[`DistributedGraph::synchronize()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#acf23a48ac7af373c0d92b7dd50764da9)
 call to avoid any ambiguous or unexpected behavior.
 
 ## Scope
@@ -123,7 +122,7 @@ target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#build-
 # Unlink
 
 The
-[unlink()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#adbd6818d91cea7a3a4856aed08a42527)
+[`unlink()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#adbd6818d91cea7a3a4856aed08a42527)
 operation can be used to remove an edge from the global graph.
 
 ## Scope
@@ -145,7 +144,7 @@ target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#unlink
 
 # Remove node
 The
-[removeNode()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27)
+[`removeNode()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#a0a20e27bc1434cee36d760278aa79b27)
 operation can be used to remove a node from the global graph.
 
 ## Scope
