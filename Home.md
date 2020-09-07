@@ -14,3 +14,5 @@ For the detailed FPMAS API reference, see the [online Doxygen documentation](htt
   - [[Distributed Graph Structure]]
   - [[Dynamic Distributed Graph Management]]
   - [[Data Synchronization]]
+  - [[Synchronization Mode]]
+  - [[Load Balancing]]
