@@ -148,7 +148,6 @@ int main(int argc, char** argv) {
 
 		// The same operations can be applied, independently of the
 		// synchronization mode.
-
 		graph_related_method(ghost_graph);
 		graph_related_method(hard_sync_graph);
 	}
