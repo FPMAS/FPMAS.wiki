@@ -104,6 +104,7 @@ abstraction** of the distributed aspect of the graph.
 
 Let's take as an example this local `DistributedGraph` used in the previous
 section :
+
 ![local Distributed Graph
 example](figures/distributed_graph/distributed/fig_c/fig_c-1.png)
 
