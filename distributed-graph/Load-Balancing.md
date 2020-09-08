@@ -81,3 +81,91 @@ int main(int argc, char** argv) {
 }
 ```
 
+# Automatic Load Balancing
+
+The purpose of a Load Balancing algorithm is to compute a `PartitionMap`, that
+can be used to distribute the graph. The computed partition must fullfil the
+following constraints :
+1. Each process must be assigned a balanced workload. The workload is computing
+   from the sum of the weights of nodes assigned to a process.
+2. Communications across processes must be minimized. The communication volume
+   is computed from the sum of the weights of edges linking two nodes assigned
+   to different processes.
+
+FPMAS does not define any requirements about the quality of the computed
+partitions.
+
+## Generic API
+
+Load balancing algorithms can be implemented thanks to the
+[`LoadBalancing`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1LoadBalancing.html)
+interface. A variant is also proposed to support fixed vertices :
+[`FixedVerticesLoadBalancing`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1FixedVerticesLoadBalancing.html).
+
+## Usage
+
+Load balancing implementations can then be passed to the
+[`DistributedGraph::balance()`](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1DistributedGraph.html#ac0b0cfdab2d75e42a1364218fa98c949)
+methods to :
+1. Compute a partition of the current global graph using the provided Load
+   Balancing algorithm.
+2. Distribute the graph according to the computed partition.
+
+## Predefined LoadBalancing algorithm
+
+FPMAS provides a pre-defined LoadBalancing algorithm : the
+[`ZoltanLoadBalancing`](https://fpmas.github.io/FPMAS/classfpmas_1_1graph_1_1ZoltanLoadBalancing.html),
+that can be used both as a `LoadBalancing` or `FixedVerticesLoadBalancing`
+algorithm. This implementation is directly based on the [Zoltan C
+library](https://cs.sandia.gov/zoltan/Zoltan.html), that provides graph and hypergraph
+partitioning capabilities. More precisely, the [PHG graph and hypergraph partitioning
+algorithm](https://cs.sandia.gov/zoltan/ug_html/ug_alg_phg.html) is used.
+
+## Example
+
+The following example demonstrates how the `ZoltanLoadBalancing` can be used to
+automatically distribute a load-balanced partition across processors.
+
+A complete implementation is available in the [fpmas-examples repository](https://github.com/FPMAS/fpmas-examples/tree/master/graph-distribution/zoltan-load-balancing).
+
+```cpp
+#include "fpmas.h"
+
+#define DEFAULT_LAYER 0
+
+using fpmas::synchro::HardSyncMode;
+using fpmas::synchro::GhostMode;
+
+std::unordered_map<int, std::string> layers {{0, "DEFAULT_LAYER"}};
+
+int main(int argc, char** argv) {
+	fpmas::init(argc, argv);
+	{
+		fpmas::communication::MpiCommunicator comm;
+		fpmas::graph::DistributedGraph<int, SYNC_MODE> graph {comm};
+		fpmas::graph::ZoltanLoadBalancing<int> zoltan_load_balancing {comm};
+
+		FPMAS_ON_PROC(comm, 0) {
+			// Builds a "ring"
+			std::vector<fpmas::api::graph::DistributedNode<int>*> nodes;
+			for(int i = 0; i < comm.getSize(); i++) {
+				auto node = graph.buildNode(i);
+				nodes.push_back(node);
+			}
+
+			for(int i = 0; i < comm.getSize(); i++)
+				graph.link(nodes[i], nodes[(i+1) % comm.getSize()], DEFAULT_LAYER);
+		}
+		// An extra node build on each process
+		graph.buildNode(0);
+
+		// Balances the graph using the ZoltanLoadBalancing algorithm
+		graph.balance(zoltan_load_balancing);
+	}
+	fpmas::finalize();
+}
+```
+
+See the [fpmas-examples
+repository](https://github.com/FPMAS/fpmas-examples/blob/master/graph-distribution/zoltan-load-balancing/README.md#output)
+for results examples and analysis.
