@@ -7,4 +7,4 @@ processors.
 
 - [[Distributed Graph Structure]]
 - [[Dynamic Distributed Graph Management]]
-- [[Data Synchronisation]]
+- [[Data Synchronization]]
