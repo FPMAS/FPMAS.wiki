@@ -4,10 +4,13 @@ This section describes a minimalist project implementation that will allow you
 to run and distribute a model with two agent types, without any relations among
 agents, from the project basis defined above.
 
+The example assumes that a project has already been set up as specified in
+[[Get Started]].
+
 ### Agent definition
 
 For demonstration purpose, we will use two types of Agents, `Agent1` and
-Agent2`, defined in `include/agents.h`.
+`Agent2`, defined in `include/agents.h`.
 
 ```cpp
 /* include/agents.h */
