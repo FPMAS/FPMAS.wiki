@@ -79,9 +79,9 @@ edges could also be created between `0`/`4` and `1`/`3`.
 
 ## Example
 A complete working example is available in the [fpmas-examples
-repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph),
 with the [fpmas-link 
-target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#link).
+target](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph#link).
 
 # Build node
 
@@ -115,9 +115,9 @@ In this example, node `n6`, built from node `n2`, can be linked to `n0`, `n1`, `
 
 ## Example
 A complete working example is available in the [fpmas-examples
-repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph),
 with the [fpmas-build-node
-target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#build-node).
+target](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph#build-node).
 
 # Unlink
 
@@ -137,9 +137,9 @@ since those edges would be the only ones represented on the process :
 
 ## Example
 A complete working example is available in the [fpmas-examples
-repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph),
 with the [fpmas-unlink 
-target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#unlink).
+target](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph#unlink).
 
 
 # Remove node
@@ -159,9 +159,9 @@ This rule can easily be deduced if we assume that `n` is alone on its process :
 
 ## Example
 A complete working example is available in the [fpmas-examples
-repository](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph),
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph),
 with the [fpmas-remove-node 
-target](https://github.com/FPMAS/fpmas-examples/tree/master/dynamic-graph#remove-node).
+target](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/dynamic-graph#remove-node).
 
 
 # Next Step

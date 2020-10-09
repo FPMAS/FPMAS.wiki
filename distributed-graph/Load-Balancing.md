@@ -41,7 +41,7 @@ partition is. Notice the following things about the specified partition :
 ## Example
 
 The complete working example is available on the [fpmas-examples
-repository](https://github.com/FPMAS/fpmas-examples/tree/master/graph-distribution).
+repository](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/graph-distribution/basic-distribution).
 
 ```cpp
 #include "fpmas.h"
@@ -126,7 +126,7 @@ algorithm](https://cs.sandia.gov/zoltan/ug_html/ug_alg_phg.html) is used.
 The following example demonstrates how the `ZoltanLoadBalancing` can be used to
 automatically distribute a load-balanced partition across processors.
 
-A complete implementation is available in the [fpmas-examples repository](https://github.com/FPMAS/fpmas-examples/tree/master/graph-distribution/zoltan-load-balancing).
+A complete implementation is available in the [fpmas-examples repository](https://github.com/FPMAS/fpmas-examples/tree/master/distributed-graph/graph-distribution/zoltan-load-balancing).
 
 ```cpp
 #include "fpmas.h"
@@ -167,5 +167,5 @@ int main(int argc, char** argv) {
 ```
 
 See the [fpmas-examples
-repository](https://github.com/FPMAS/fpmas-examples/blob/master/graph-distribution/zoltan-load-balancing/README.md#output)
+repository](https://github.com/FPMAS/fpmas-examples/blob/master/distributed-graph/graph-distribution/zoltan-load-balancing/README.md#output)
 for results examples and analysis.
