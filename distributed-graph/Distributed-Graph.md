@@ -8,3 +8,5 @@ processors.
 - [[Distributed Graph Structure]]
 - [[Dynamic Distributed Graph Management]]
 - [[Data Synchronization]]
+- [[Synchronization Mode]]
+- [[Load Balancing]]
