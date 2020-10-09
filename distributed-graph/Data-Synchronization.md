@@ -111,6 +111,6 @@ node->mutex()->releaseAcquire();
 
 No complete working example is voluntarily provided in this section, since
 results are highly dependent on the current [[Synchronization Mode]] (or
-_Synchronization Policy_). See the [next section](#synchronization-mode) for
+_Synchronization Policy_). See the [next section](synchronization-mode) for
 information about the available Synchronization Modes and how they handle
 Dynamic Graph Management and Data Access operations.
