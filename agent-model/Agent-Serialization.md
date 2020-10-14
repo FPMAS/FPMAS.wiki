@@ -264,71 +264,75 @@ vertical-align:top;
 <thead><tr><th>Proc 0</th><th>Proc 1</th></tr></thead>
 <tbody>
 <tr><td>
-[Proc 0] Agents :<br>
-[<br>
-<span class=tab></span>{<br>
-<span class=tab></span><span class=tab></span>"agent": {<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"c": 0,<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"m": "message_1"<br>
-<span class=tab></span><span class=tab></span>},<br>
-<span class=tab></span><span class=tab></span>"gid": 0,<br>
-<span class=tab></span><span class=tab></span>"type": 0<br>
-<span class=tab></span>},<br>
-<span class=tab></span>{<br>
-<span class=tab></span><span class=tab></span>"agent": {<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"c": 1,<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"m": "message_2"<br>
-<span class=tab></span><span class=tab></span>},<br>
-<span class=tab></span><span class=tab></span>"gid": 0,<br>
-<span class=tab></span><span class=tab></span>"type": 0<br>
-<span class=tab></span>},<br>
-<span class=tab></span>{<br>
-<span class=tab></span><span class=tab></span>"agent": {},<br>
-<span class=tab></span><span class=tab></span>"gid": 0,<br>
-<span class=tab></span><span class=tab></span>"type": 1<br>
-<span class=tab></span>}<br>
-]<br>
+<code>[Proc 0] Agents :</code>
+<pre lang=json>
+[
+	{
+		"agent": {
+		"c": 0,
+		"m": "message_1"
+	},
+		"gid": 0,
+		"type": 0
+	},
+	{
+		"agent": {
+		"c": 1,
+		"m": "message_2"
+	},
+		"gid": 0,
+		"type": 0
+	},
+	{
+		"agent": {},
+		"gid": 0,
+		"type": 1
+	}
+]
+</pre>
 </td>
 <td>
-[Proc 1] Agents :<br>
-[]
+<code>[Proc 1] Agents :</code>
+<pre lang=json>[]</pre>
 </td>
 </tr>
 <tr><td>
-[Proc 0] Distributing agents...<br>
+<code>[Proc 0] Distributing agents...</code>
 </td><td>
-[Proc 1] Distributing agents...
+<code>[Proc 1] Distributing agents...</code>
 </td></tr>
 <tr>
 <td>
-[Proc 0] Agents :<br>
-[]
+<code>[Proc 0] Agents :</code>
+<pre lang=json>[]</pre>
 </td>
 <td>
-[Proc 1] Agents :<br>
-[<br>
-<span class=tab></span>{<br>
-<span class=tab></span><span class=tab></span>"agent": {},<br>
-<span class=tab></span><span class=tab></span>"gid": 0,<br>
-<span class=tab></span><span class=tab></span>"type": 1<br>
-<span class=tab></span>},<br>
-<span class=tab></span>{<br>
-<span class=tab></span><span class=tab></span>"agent": {<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"c": 1,<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"m": "message_2"<br>
-<span class=tab></span><span class=tab></span>},<br>
-<span class=tab></span><span class=tab></span>"gid": 0,<br>
-<span class=tab></span><span class=tab></span>"type": 0<br>
-<span class=tab></span>},<br>
-<span class=tab></span>{<br>
-<span class=tab></span><span class=tab></span>"agent": {<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"c": 0,<br>
-<span class=tab></span><span class=tab></span><span class=tab></span>"m": "message_1"<br>
-<span class=tab></span><span class=tab></span>},<br>
-<span class=tab></span><span class=tab></span>"gid": 0,<br>
-<span class=tab></span><span class=tab></span>"type": 0<br>
-<span class=tab></span>}<br>
-]<br>
+<code>[Proc 1] Agents :</code>
+<pre lang=json>
+[
+	{
+		"agent": {},
+		"gid": 0,
+		"type": 1
+	},
+	{
+		"agent": {
+		"c": 1,
+		"m": "message_2"
+	},
+		"gid": 0,
+		"type": 0
+	},
+	{
+		"agent": {
+		"c": 0,
+		"m": "message_1"
+	},
+		"gid": 0,
+		"type": 0
+	}
+]
+</pre>
 </td>
 </tr>
 </tbody>
