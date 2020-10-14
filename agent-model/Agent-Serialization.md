@@ -251,20 +251,11 @@ other programs, or even in web apps to display or analyze data.
 mpiexec -n 2 ./fpmas-agent-serialization
 ```
 
-<table style="width:100%">
-<style>
-.tab {
-display:inline-block;
-width:20px;
-}
-td {
-vertical-align:top;
-}
-</style>
+<table>
 <thead><tr><th>Proc 0</th><th>Proc 1</th></tr></thead>
 <tbody>
 <tr><td>
-<code>[Proc 0] Agents :</code>
+<samp>[Proc 0] Agents :
 <pre lang=json>
 [
 	{
@@ -290,24 +281,27 @@ vertical-align:top;
 	}
 ]
 </pre>
+</samp>
 </td>
 <td>
-<code>[Proc 1] Agents :</code>
+<samp>[Proc 1] Agents :
 <pre lang=json>[]</pre>
+</samp>
 </td>
 </tr>
 <tr><td>
-<code>[Proc 0] Distributing agents...</code>
+<samp>[Proc 0] Distributing agents...</samp>
 </td><td>
-<code>[Proc 1] Distributing agents...</code>
+<samp>[Proc 1] Distributing agents...</samp>
 </td></tr>
 <tr>
 <td>
-<code>[Proc 0] Agents :</code>
+<samp>[Proc 0] Agents :
 <pre lang=json>[]</pre>
+</samp>
 </td>
 <td>
-<code>[Proc 1] Agents :</code>
+<samp>[Proc 1] Agents :
 <pre lang=json>
 [
 	{
@@ -333,6 +327,7 @@ vertical-align:top;
 	}
 ]
 </pre>
+</samp>
 </td>
 </tr>
 </tbody>
