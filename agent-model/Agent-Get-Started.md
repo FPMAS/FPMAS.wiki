@@ -270,8 +270,8 @@ Or, splitting outputs by proc :
 
 # Next step
 Our trivial agents are currently limited, and a real model will generally need
-more complex Agents with data fields and methods.
+more complex `Agents` with data fields and methods.
 
-See the [[Agent Serialization]] tutorial to learn how FPMAS transmit Agents
+See the [[Agent Serialization]] tutorial to learn how FPMAS transmit `Agents`
 across processors and how to define serialization rules for user-defined
-Agents.
+`Agents`.

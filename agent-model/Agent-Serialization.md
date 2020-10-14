@@ -208,7 +208,7 @@ int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
 	{
 		// Instantiates a DefaultModel
-		DefaultModel<HardSyncMode> model;
+		Model<HardSyncMode> model;
 		MpiCommunicator& comm = model.getMpiCommunicator();
 
 		// Build a new agent group
@@ -342,9 +342,5 @@ in this example, `0` corresponds to `Agent1` and `1` corresponds to `Agent2`.
 
 # Next Step
 
-Our Agents are still very simple, since they can't interact or communicate
-with others.
-
-In order to create relations between Agents, read the [[Distributed Graph]]
-guide to understand how FPMAS represents Agents and how this allow them to
-interact.
+For more detailed explanations about how to build and use `AgentGroups`, see the
+corresponding [wiki page](Agent-Group).

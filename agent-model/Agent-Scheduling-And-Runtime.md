@@ -21,3 +21,12 @@ method, is considered as a `Task` (see
 [Groups](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1AgentGroup.html).
 Each `Group` is associated to a `Job` containing associated `Tasks` of all
 `Agents` in the `Group`.
+
+# Next step
+
+Our `Agents` are still very simple, since they can't interact or communicate
+with others.
+
+In order to create relations between `Agents`, read the [[Distributed Graph]]
+guide to understand how FPMAS represents `Agents` and how this allow them to
+interact.
