@@ -3,8 +3,7 @@
 This tutorial contains instructions about how to set up a basic and minimalist
 FPMAS Multi-Agent model.
 
-The complete source code described in this tutorial is available at
-https://github.com/FPMAS/fpmas-examples/tree/master/get-started .
+An example [GitHub project template](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template#creating-a-repository-from-a-template) a minimalist FPMAS set up is available in the [fpmas-project-template](https://github.com/FPMAS/fpmas-project-template) repository.
 
 ## Project set up
 ### CMake set up

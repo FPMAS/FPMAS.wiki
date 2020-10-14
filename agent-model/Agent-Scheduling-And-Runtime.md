@@ -5,7 +5,7 @@ achieve this, the following components are used :
 - [Task](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1scheduler_1_1Task.html)
   : a minimalist runnable component.
 - [Job](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1scheduler_1_1Job.html)
-  : a set of `Task` to execute.
+  : a set of `Tasks` to execute.
 - [Scheduler](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1scheduler_1_1Scheduler.html)
   : used to plan execution of `Jobs`.
 - [Runtime](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1runtime_1_1Runtime.html)

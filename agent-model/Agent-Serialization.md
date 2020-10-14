@@ -20,8 +20,8 @@ rules definitions.
 ## Code
 This tutorial is based on the code resulting from the [[Get Started]] tutorial.
 
-The complete example corresponding to this tutorial can be found [on
-GitHub](https://github.com/FPMAS/fpmas-examples/tree/master/agent-serialization).
+The complete example corresponding to this tutorial can be found in the
+[fpmas-examples](https://github.com/FPMAS/fpmas-examples/tree/master/agent-model/agent-serialization) repository.
 
 # Set Up
 

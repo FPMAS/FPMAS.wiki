@@ -7,7 +7,11 @@ agents, from the project basis defined above.
 The example assumes that a project has already been set up as specified in
 [[Get Started]].
 
-### Agent definition
+The complete example corresponding to this page is available in the
+[fpmas-examples](https://github.com/FPMAS/fpmas-examples/tree/master/agent-model/agent-get-started)
+repository.
+
+## Agent definition
 
 For demonstration purpose, we will use two types of Agents, `Agent1` and
 `Agent2`, defined in `include/agents.h`.
@@ -34,7 +38,7 @@ class Agent2 : public fpmas::model::AgentBase<Agent2> {
 FPMAS_DEFAULT_JSON(Agent2)
 ```
 
-#### Explanations
+### Explanations
 
 Each user-defined Agent must extend the
 [AgentBase](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1AgentBase.html),
@@ -85,7 +89,7 @@ FPMAS_DEFAULT_JSON(Agent1)
 FPMAS_DEFAULT_JSON(Agent2)
 ```
 
-### Agent implementation
+## Agent implementation
 
 We can now implement our agents behaviors in `src/agents.cpp` :
 ```cpp
@@ -112,8 +116,8 @@ depending on their type.
 The complete set of internal methods that can be used within the Agent
 implementation can be found in the [Agent API reference](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1Agent.html).
 
-### Model set up
-#### Agent registering
+## Model set up
+### Agent registering
 
 In order to use our custom agents, we need to register them in our `main.cpp`
 file, using the
@@ -135,7 +139,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-#### Model instantiation
+### Model instantiation
 
 Finally, we need to instantiate an FPMAS
 [Model](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1Model.html)
@@ -181,7 +185,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-##### Explanations
+#### Explanations
 ```cpp
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -225,7 +229,7 @@ Finally, the
 [Runtime](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1runtime_1_1Runtime.html)
 can be used to run 4 iterations of our model simulation.
 
-##### Output
+#### Output
 Build the project, and run it using :
 ```
 mpiexec -n 2 ./fpmas-get-started
