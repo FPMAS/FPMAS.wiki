@@ -184,7 +184,7 @@ preserved across processes.
 FPMAS_JSON_SET_UP(AGENT_TYPES)
 
 using fpmas::communication::MpiCommunicator;
-using fpmas::model::DefaultModel;
+using fpmas::model::Model;
 using fpmas::synchro::HardSyncMode;
 using fpmas::model::AgentGroup;
 

@@ -156,7 +156,7 @@ class :
 
 FPMAS_JSON_SET_UP(AGENT_TYPES)
 
-using fpmas::model::DefaultModel;
+using fpmas::model::Model;
 using fpmas::model::AgentGroup;
 using fpmas::synchro::HardSyncMode;
 
@@ -166,7 +166,7 @@ int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
 	{
 		// Instantiates a DefaultModel
-		DefaultModel<HardSyncMode> model;
+		Model<HardSyncMode> model;
 
 		// Build a new agent group
 		AgentGroup& agent_group = model.buildGroup();
@@ -190,7 +190,7 @@ int main(int argc, char** argv) {
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
 	{
-		DefaultModel<HardSyncMode> model;
+		Model<HardSyncMode> model;
 	}
 	fpmas::finalize();
 }
