@@ -19,4 +19,5 @@ For the detailed FPMAS API reference, see the [online Doxygen documentation](htt
 - [[Agent Model]]
   - [[Agent Get Started]]
   - [[Agent Serialization]]
+  - [[Agent Group]]
   - [[Agent Scheduling And Runtime]]

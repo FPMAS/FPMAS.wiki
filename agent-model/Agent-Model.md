@@ -6,5 +6,7 @@ simulations on top of the graph structure. The API used to define such models
 and build simulation is described in this section.
 
 # Table of Contents
-- [[Agent-Get-Started]]
-- [[Agent-Serialization]]
+- [[Agent Get Started]]
+- [[Agent Serialization]]
+- [[Agent Group]]
+- [[Agent Scheduling And Runtime]]
