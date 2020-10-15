@@ -134,6 +134,11 @@ int main(int argc, char** argv) {
 }
 ```
 
+A [graph
+synchronization](https://github.com/FPMAS/FPMAS/wiki/Synchronization-Mode#graph-synchronization)
+is automatically performed at the end of each `AgentGroup`'s `Job` execution,
+to ensure data and graph updates before the execution of the next `AgentGroup`.
+
 Notice that **all the processes** must build the same schedule.
 The previous code would produce the following output:
 ```
@@ -214,6 +219,9 @@ The execution of a job is performed in three steps :
 2. `tasks`: Unordered execution of the main `Job` tasks. The `Runtime` is
    expected to shuffle tasks to execute them at each `TimeStep`.
 3. `end_task` : Always executed after all other tasks.
+
+Tasks shuffling is notably usefull it the context of `AgentGroup` `Jobs`, to
+ensure an unbiased execution order of `Agents` within each group.
 
 A
 [Job](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1runtime_1_1Runtime.html)
@@ -504,6 +512,24 @@ Group 1 agents on process 0:
 Group 1 agents on process 1:
 - ID: [1:2], Type: 6Agent2
 - ID: [1:3], Type: 6Agent2
+```
+
+# Predefined Jobs
+
+In addition to the automatically generated `AgentGroups`' `Jobs`, FPMAS
+provides some predefined `Jobs` that can be scheduled as any other.
+
+## Load-Balancing Job
+
+This job can be used to schedule the dynamic load-balancing of the `Model`.
+This Job can be accessed thanks to the
+[Model::loadBalancingJob()](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1Model.html#a573a9ec4c44a91984ea7e54069f50585)
+method.
+
+### Example
+```cpp
+// Schedules load-balancing to be executed every 10 TimeSteps
+model.scheduler().schedule(0, 10, model.loadBalancingJob());
 ```
 
 # Next step
