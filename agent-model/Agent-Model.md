@@ -10,3 +10,4 @@ and build simulation is described in this section.
 - [[Agent Serialization]]
 - [[Agent Group]]
 - [[Agent Scheduling And Runtime]]
+- [[Agent Interactions]]
