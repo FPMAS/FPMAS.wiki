@@ -537,6 +537,5 @@ model.scheduler().schedule(0, 10, model.loadBalancingJob());
 Our `Agents` are still very simple, since they can't interact or communicate
 with others.
 
-In order to create relations between `Agents`, read the [[Distributed Graph]]
-guide to understand how FPMAS represents `Agents` and how this allow them to
-interact.
+In order to create and use relations between `Agents`, read the [[Agent Interactions]]
+guide.
