@@ -67,5 +67,4 @@ mpiexec -n 4 ./fpmas-get-started
 
 The [[Distributed Graph]] section explains low-level graph features with
 working examples.
-If you only want to design agent models, you can go directly to the [[Agent
-Model]] section.
+If you only want to design `Agent models`, see the [[Agent Model]] section.
