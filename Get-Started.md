@@ -1,9 +1,13 @@
 # Get Started
 
 This tutorial contains instructions about how to set up a basic and minimalist
-FPMAS Multi-Agent model.
+FPMAS project.
 
-An example [GitHub project template](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template#creating-a-repository-from-a-template) a minimalist FPMAS set up is available in the [fpmas-project-template](https://github.com/FPMAS/fpmas-project-template) repository.
+An example [GitHub project
+template](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template#creating-a-repository-from-a-template)
+with a minimalist FPMAS set up is available in the
+[fpmas-project-template](https://github.com/FPMAS/fpmas-project-template)
+repository.
 
 ## Project set up
 ### CMake set up
@@ -17,15 +21,12 @@ cmake_minimum_required(VERSION 3.10)
 
 project(fpmas-get-started)
 
-find_package(MPI REQUIRED)
+find_package(fpmas 1.0 REQUIRED)
 ```
-
-Also create `fpmas-get-started/include` and `fpmas-get-started/src`
-directories.
 
 ### Project initialization
 
-Create an `src/main.cpp` file :
+Create an `main.cpp` file :
 ```cpp
 #include "fpmas.h"
 
@@ -35,16 +36,16 @@ int main(int argc, char** argv) {
 	fpmas::finalize();
 }
 ```
-then define an executable in `CMakeLists.txt` and link it to the required
-libraries :
+then define an executable in `CMakeLists.txt` and link it to the `fpmas`
+dependency:
 ```cmake
 cmake_minimum_required(VERSION 3.10)
 
 project(fpmas-get-started)
 
-add_executable(fpmas-get-started src/main.cpp)
+add_executable(fpmas-get-started main.cpp)
 
-target_link_libraries(fpmas-get-started PUBLIC fpmas MPI::MPI_CXX zoltan)
+target_link_libraries(fpmas-get-started PUBLIC fpmas::fpmas)
 ```
 
 ### Build and run the project
