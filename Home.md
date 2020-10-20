@@ -1,12 +1,11 @@
 Welcome to the FPMAS wiki!
 
-This wiki contains tutorials and detailed explanations about the FPMAS parallel Multi-Agent simulation platform.
+This wiki contains tutorials and detailed explanations about the FPMAS Distributed Multi-Agent System simulation platform.
 
-For a brief description of the platform and installation instructions, see the [main GitHub page](https://github.com/FPMAS/FPMAS).
-
-For the detailed FPMAS API reference, see the [online Doxygen documentation](https://fpmas.github.io/FPMAS/).
 
 # Table of contents
+
+The [[Distributed Graph]] and [[Agent Model]] guides are independent. The [[Agent Model]] guide focus on high-level FPMAS features used to implement `Agent Models`, while the [[Distributed Graph]] is focused on low-level graph management and synchronization.
 
 - [[Get Started]]
 - [[Distributed Graph]]
@@ -20,3 +19,8 @@ For the detailed FPMAS API reference, see the [online Doxygen documentation](htt
   - [[Agent Serialization]]
   - [[Agent Group]]
   - [[Agent Scheduling And Runtime]]
+  - [[Agent Interactions]]
+
+# See Also
+- Brief platform description and installation instructions: [main GitHub page](https://github.com/FPMAS/FPMAS)
+- Detailed FPMAS API Reference: [online Doxygen documentation](https://fpmas.github.io/FPMAS/)
