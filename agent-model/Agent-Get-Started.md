@@ -44,7 +44,7 @@ Each user-defined Agent must extend the
 [AgentBase](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1AgentBase.html),
 that implements the [Agent
 API](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1Agent.html),
-except the `act()` function that defines the user defined behavior of the
+except the `act()` function that defines a default user defined behavior of the
 Agent.
 
 Moreover, the [AgentBase](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1AgentBase.html) class template takes as argument the **currently defined agent class name** (be careful to copy/paste errors).
@@ -208,11 +208,11 @@ agent_group.add(new Agent1);
 agent_group.add(new Agent2);
 ```
 
-Then, an `AgentGroup` is created. Details about AgentGroups will be discussed
-in an other tutorial. For now, just consider it as a set of Agents to execute.
-One instance of each agent type is added to this group.
-Notice that this code **will be executed from all the cores**. In consequence,
-2 agents will be added **for each available core**.
+Then, a default `AgentGroup` is created. Details about AgentGroups will be
+discussed in an other tutorial. For now, just consider it as a set of Agents to
+execute.  One instance of each agent type is added to this group.  Notice that
+this code **will be executed from all the cores**. In consequence, 2 agents
+will be added **for each available core**.
 
 ```cpp
 model.scheduler().schedule(0, 1, agent_group.job());
@@ -257,8 +257,8 @@ A possible output for two processes might look like this :
 
 Or, splitting outputs by proc :
 
-| Proc 0                                          | Proc 1                                        |
-|-------------------------------------------------|-----------------------------------------------|
+| Proc 0                                          | Proc 1                                          |
+|-------------------------------------------------|-------------------------------------------------|
 | `[Agent1][Step 0] Agent [0:0] acts from proc 0` | `[Agent1][Step 0] Agent [1:0] acts from proc 1` |
 | `[Agent2][Step 0] Agent [0:1] acts from proc 0` | `[Agent2][Step 0] Agent [1:1] acts from proc 1` |
 | `[Agent2][Step 1] Agent [0:1] acts from proc 0` | `[Agent2][Step 1] Agent [1:1] acts from proc 1` |

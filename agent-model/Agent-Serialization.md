@@ -14,8 +14,8 @@ processors. So we need methods to send and receive Agents in MPI messages.
 
 FPMAS solves this issue using JSON serialization, based on the [nlohmann JSON
 for Modern C++ library](https://github.com/nlohmann/json). This technique
-narrows down the Agent migration problem to simple and intuitive serialization
-rules definitions.
+narrows down the `Agent` migration problem to simple and intuitive
+serialization rules definitions.
 
 ## Code
 This tutorial is based on the code resulting from the [[Get Started]] tutorial.
@@ -27,13 +27,13 @@ The complete example corresponding to this tutorial can be found in the
 
 Two macros must be used to allow FPMAS to transmit agents through JSON :
 - [FPMAS_JSON_SET_UP()](https://fpmas.github.io/FPMAS/serializer_8h.html#a4722b5fd6cdf04855fb40935583a8dcf)
-  : Must be called at the class declaration level. Defines JSON classes required
-  to enable JSON serialization.
+  : Must be called at the class declaration level, in a **source** file.
+  Defines JSON classes required to enable JSON serialization.
 - [FPMAS_REGISTER_AGENT_TYPES()](https://fpmas.github.io/FPMAS/serializer_8h.html#aa1f4073e73128e2a9af8cc819f677b89)
   : Must be called at runtime, before any migration occurs, so that FPMAS can
   serialize user-defined Agent types.
 
-The list of user-defined Agent types, i.e. names of user-defined Agent classes,
+The list of user-defined `Agent` types, i.e. names of user-defined Agent classes,
 must be provided to those two macros.
 
 #### Example
@@ -57,7 +57,7 @@ int main(int argc, char** argv) {
 # Defining JSON serialization rules
 In addition to the previous operations, it is required to define serialization
 rules for each registered agent type, so that FPMAS knows how to represent each
-Agent as JSON.
+`Agent` as JSON.
 
 ## Default JSON serialization
 
@@ -344,3 +344,74 @@ in this example, `0` corresponds to `Agent1` and `1` corresponds to `Agent2`.
 
 For more detailed explanations about how to build and use `AgentGroups`, see the
 corresponding [wiki page](Agent-Group).
+
+# Advanced
+
+## Light JSON serialization
+
+When exporting graph edges, FPMAS needs to transmit _representation_ of target
+and source nodes to ensure data continuity. However, there is no need to
+transmit **all** agent data in this process, since this is the purpose of the
+data synchronization. FPMAS uses special JSON serialization rules to optimize
+data transmission in this case. However, FPMAS requires the custom `Agent` type
+to be **default constructible** to automatically enable this feature. If this
+is not the case, FPMAS might produce such a warning message:
+> W 2776248 [0] light_serializer : Type Agent1 does not define a default constructor or a light_serializer specialization. This might be uneficient.
+
+This can be easily solved in several ways:
+1. Defining a public default constructor:
+```cpp
+/* include/agents.h */
+
+...
+
+class Agent1 : public fpmas::model::AgentBase<Agent1> {
+	private:
+		int count;
+		std::string message;
+	public:
+		Agent1() {}
+		...
+};
+```
+Even if `count` and `message` are not initialized with the default constructor,
+this is not a problem since FPMAS ensures that data of `Agent` built from the
+`light_serializer` will never be used directly (a data synchronization, where
+`Agent` data will effectively be serialized, will always be performed to access
+`Agent` data).
+
+2. Without defining a default constructor, explicitly specializing the
+   `light_serializer` template:
+```cpp
+/* include/agents.h */
+...
+
+namespace fpmas { namespace io { namespace json {
+	template<>
+		struct light_serializer<fpmas::api::utils::PtrWrapper<Agent1>> {
+			static void to_json(light_json&, const fpmas::api::utils::PtrWrapper<Agent1>&);
+			static void from_json(const light_json&, fpmas::api::utils::PtrWrapper<Agent1>&);
+		};
+}}}
+```
+```cpp
+/* src/agents.cpp */
+...
+
+namespace fpmas { namespace io { namespace json {
+	void light_serializer<fpmas::api::utils::PtrWrapper<Agent1>>::to_json(
+		light_json&, const fpmas::api::utils::PtrWrapper<Agent1>&) {
+			// Do nothing (void json)
+		}
+	void light_serializer<fpmas::api::utils::PtrWrapper<Agent1>>::from_json(
+		const light_json&, fpmas::api::utils::PtrWrapper<Agent1>& ptr) {
+			// Default Agent1 initialization from a void json
+			ptr = {new Agent1(0, "")};
+		}
+}}}
+```
+
+3. If none of the method above is provided, the regular `Agent` serialization
+   rules are used, even if it might produce useless data serialization.
+
+
