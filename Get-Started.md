@@ -57,6 +57,13 @@ cd fpmas-get-started/build
 cmake ..
 cmake --build .
 ```
+
+If a [custom FPMAS installation path]() was used, specify it as a
+`CMAKE_PREFIX_PATH` parameter to the `cmake` command:
+```
+cmake -DCMAKE_PREFIX_PATH=custom/install/path ..
+```
+
 Once built, you can run the project using the `mpiexec` (or `mpirun`) command.
 The `-n` parameter is used to specify the number of cores on which you program
 will be run. See the `mpiexec` manual for more options.
