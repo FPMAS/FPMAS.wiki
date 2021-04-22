@@ -15,11 +15,11 @@ The [[Distributed Graph]] and [[Agent Model]] guides are independent. The [[Agen
   - [[Synchronization Mode]]
   - [[Load Balancing]]
 - [[Agent Model]]
-  - [[Agent Get Started]]
-  - [[Agent Serialization]]
+  - [Get Started](/FPMAS/FPMAS/wiki/Agent-Get-Started)
+  - [Serializarion](/FPMAS/FPMAS/wiki/Agent-Serialization)
   - [[Agent Group]]
-  - [[Agent Scheduling And Runtime]]
-  - [[Agent Interactions]]
+  - [Scheduling and Runtime](/FPMAS/FPMAS/wiki/Agent-Scheduling-And-Runtime)
+  - [Interactions](/FPMAS/FPMAS/wiki/Agent-Interactions)
 
 # See Also
 - Brief platform description and installation instructions: [main GitHub page](https://github.com/FPMAS/FPMAS)
