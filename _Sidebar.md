@@ -1,3 +1,4 @@
+- [[Home]]
 - [[Get Started]]
 - [[Distributed Graph]]
   - [[Distributed Graph Structure]]
@@ -11,3 +12,5 @@
   - [[Agent Group]]
   - [Scheduling and Runtime](/FPMAS/FPMAS/wiki/Agent-Scheduling-And-Runtime)
   - [Interactions](/FPMAS/FPMAS/wiki/Agent-Interactions)
+- [[Spatial Model]]
+  - [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Spatial-Graph)

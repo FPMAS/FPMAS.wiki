@@ -20,6 +20,8 @@ The [[Distributed Graph]] and [[Agent Model]] guides are independent. The [[Agen
   - [[Agent Group]]
   - [Scheduling and Runtime](/FPMAS/FPMAS/wiki/Agent-Scheduling-And-Runtime)
   - [Interactions](/FPMAS/FPMAS/wiki/Agent-Interactions)
+- [[Spatial Model]]
+  - [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Spatial-Graph)
 
 # See Also
 - Brief platform description and installation instructions: [main GitHub page](https://github.com/FPMAS/FPMAS)
