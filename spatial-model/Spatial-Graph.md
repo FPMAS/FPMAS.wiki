@@ -577,14 +577,14 @@ color is implicitly assigned to `LOCAL` nodes of each graph, and other `DISTANT`
 
 <tr>
 	<td>
-	<a href="figures/graph.0.0.html">
-		<img src="figures/graph.0.0.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.0.0.html">
+		<img src="figures/spatial-graph/graph.0.0.png" alt="Spatial Model Example, rank
 		0, step 0">
 	</a>
 	</td>
 	<td>
-	<a href="figures/graph.1.0.html">
-		<img src="figures/graph.1.0.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.1.0.html">
+		<img src="figures/spatial-graph/graph.1.0.png" alt="Spatial Model Example, rank
 		1, step 0">
 	</a>
 	</td>
@@ -626,14 +626,14 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 <tr>
 	<td>
-	<a href="figures/graph.0.1.html">
-		<img src="figures/graph.0.1.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.0.1.html">
+		<img src="figures/spatial-graph/graph.0.1.png" alt="Spatial Model Example, rank
 		0, step 1">
 	</a>
 	</td>
 	<td>
-	<a href="figures/graph.1.1.html">
-		<img src="figures/graph.1.1.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.1.1.html">
+		<img src="figures/spatial-graph/graph.1.1.png" alt="Spatial Model Example, rank
 		1, step 1">
 	</a>
 	</td>
@@ -663,14 +663,14 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 <tr>
 	<td>
-	<a href="figures/graph.0.2.html">
-		<img src="figures/graph.0.2.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.0.2.html">
+		<img src="figures/spatial-graph/graph.0.2.png" alt="Spatial Model Example, rank
 		0, step 2">
 	</a>
 	</td>
 	<td>
-	<a href="figures/graph.1.2.html">
-		<img src="figures/graph.1.2.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.1.2.html">
+		<img src="figures/spatial-graph/graph.1.2.png" alt="Spatial Model Example, rank
 		1, step 2">
 	</a>
 	</td>
@@ -705,14 +705,14 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 <tr>
 	<td>
-	<a href="figures/graph.0.3.html">
-		<img src="figures/graph.0.3.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.0.3.html">
+		<img src="figures/spatial-graph/graph.0.3.png" alt="Spatial Model Example, rank
 		0, step 3">
 	</a>
 	</td>
 	<td>
-	<a href="figures/graph.1.3.html">
-		<img src="figures/graph.1.3.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.1.3.html">
+		<img src="figures/spatial-graph/graph.1.3.png" alt="Spatial Model Example, rank
 		1, step 3">
 	</a>
 	</td>
@@ -744,14 +744,14 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 <tr>
 	<td>
-	<a href="figures/graph.0.4.html">
-		<img src="figures/graph.0.4.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.0.4.html">
+		<img src="figures/spatial-graph/graph.0.4.png" alt="Spatial Model Example, rank
 		0, step 4">
 	</a>
 	</td>
 	<td>
-	<a href="figures/graph.1.4.html">
-		<img src="figures/graph.1.4.png" alt="Spatial Model Example, rank
+	<a href="figures/spatial-graph/graph.1.4.html">
+		<img src="figures/spatial-graph/graph.1.4.png" alt="Spatial Model Example, rank
 		1, step 4">
 	</a>
 	</td>

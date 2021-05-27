@@ -16,5 +16,20 @@ way.
 This series of tutorials will introduce FPMAS `SpatialModels` usage and
 features.
 
+# Model Hierarchy
+
+![Model class diagram](figures/diagram.png)
+
+The `api::Model` interface and its implementation usage, `Model`, have already
+been described in the [[Agent Model]] tutorial series. Since `SpatialModels`
+extends those classes, every features described in those tutorials are also
+available for `SpatialModels`.
+
+Moreover, `Graph Based Models` and `Grid Based Models` are only specializations
+of the `SpatialModel` implementation. In consequence, features of those classes
+are almost fully described by the `api::Model` and `api::SpatialModel`
+interfaces, which documentations are available [here]().
+
 # Table of Contents
 - [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Spatial-Graph)
+- [Grid Based Model](/FPMAS/FPMAS/wiki/Grid)
