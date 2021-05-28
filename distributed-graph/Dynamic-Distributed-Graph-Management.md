@@ -72,7 +72,7 @@ neighborhood of n**. In other term, it's possible to link `n` to its neighbors
 This rules can easily be deduced if we assume that `n` is alone on its process
 : 
 
-![Link Figure](figures/distributed_graph/link/link-1.png)
+![Link Figure](figures/link/link-1.png)
 
 Green arrows represent edges that can be created from node `2`. Obviously,
 edges could also be created between `0`/`4` and `1`/`3`.
@@ -108,7 +108,7 @@ Assuming that `n2` was alone on his process, as represented in the following
 figure, it is clear that all those nodes are necessarily represented on the
 same process.
 
-![Build Node Figure](figures/distributed_graph/build_node/build_node-1.png)
+![Build Node Figure](figures/build_node/build_node-1.png)
 
 In this example, node `n6`, built from node `n2`, can be linked to `n0`, `n1`, `n2`,
 `n3` and `n4`, whatever the distribution is.
@@ -133,7 +133,7 @@ outgoing edges of `n`.
 This rule can easily be deduced if we assume that `n` is alone on its process,
 since those edges would be the only ones represented on the process : 
 
-![Unlink Figure](figures/distributed_graph/unlink/unlink-1.png)
+![Unlink Figure](figures/unlink/unlink-1.png)
 
 ## Example
 A complete working example is available in the [fpmas-examples
@@ -155,7 +155,7 @@ direct neighborhood of `n`. Notice that `t` is currently not allowed to remove
 ## Figure
 This rule can easily be deduced if we assume that `n` is alone on its process :
 
-![Remove Node Figure](figures/distributed_graph/remove_node/remove_node-1.png)
+![Remove Node Figure](figures/remove_node/remove_node-1.png)
 
 ## Example
 A complete working example is available in the [fpmas-examples

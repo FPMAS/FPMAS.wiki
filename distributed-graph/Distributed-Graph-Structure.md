@@ -49,7 +49,7 @@ is.
 
 An example is provided on the figure below :
 ![Distributed Graph
-Example](figures/distributed_graph/distributed/distributed_graph_example-1.png)
+Example](figures/distributed/distributed_graph_example-1.png)
 
 The Global Graph is theoretical, and is not concretely represented within the
 program. However, this graph is **distributed** on 4 processes, and each one is
@@ -106,7 +106,7 @@ Let's take as an example this local `DistributedGraph` used in the previous
 section :
 
 ![local Distributed Graph
-example](figures/distributed_graph/distributed/fig_c/fig_c-1.png)
+example](figures/distributed/fig_c/fig_c-1.png)
 
 Assuming the current process is working on the node `C3` (what is consistent
 since the process owns this node), calling the
