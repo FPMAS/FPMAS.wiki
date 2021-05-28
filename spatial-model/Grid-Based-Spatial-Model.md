@@ -1,4 +1,4 @@
-# Grid Based Models
+# Grid Based Spatial Model
 
 Many Multi-Agent models are based on a _Grid_ structure. FPMAS provides
 features to easily define and execute such models on a distributed
@@ -152,15 +152,15 @@ Two types of grid-based ranges are currently available in FPMAS:
 Currently, only the `VonNeumannGrid<>` type is available, and so it should
 always be used as `GridConfig`. However, if a custom `GridCell` type is used,
 it should be specified as the `VonNeumannGrid<>` template parameter. See the
-[[Custom Cell Grid]] page for more information.
+[[Grid Cell Extension]] page for more information.
 
 # GridAgent behavior
 
 Just like any `SpatialAgents`, `GridAgents` are allowed to move within their
 environment. Even if it occurs to be a `Grid`, this aspect is actually not so
-important from the point of view of the `SpatialAgent` (see the [[Spatial
-Graph]] page). In consequence, generic `moveTo()` operations can be used within
-a `Grid` base environment:
+important from the point of view of the `SpatialAgent` (see the [[Graph Based
+Spatial Model]] page). In consequence, generic `moveTo()` operations can be
+used within a `Grid` base environment:
 ```cpp
 /* agents.h */
 
@@ -211,7 +211,7 @@ void GridAgentExample::move() {
 }
 ```
 Main concepts exposed here have already been explained in the [Graph Based
-Spatial Model page](/FPMAS/FPMAS/wiki/Spatial-Graph#move-behavior).
+Spatial Model page](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model#move-behavior).
 
 A few specificities are worth mentioning:
 - `GridCells` are located in the environment using a `DiscretePoint`, that can be accessed thanks to the `location()` method.
@@ -233,7 +233,7 @@ A few specificities are worth mentioning:
 >
 > Thanks to the generic aspect of `SpatialModels`, the initialization process
 > is the same for grid based models and [Graph Based
-Spatial Models](/FPMAS/FPMAS/wiki/Spatial-Graph#spatial-agents-initialization).
+Spatial Models](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model#spatial-agents-initialization).
 
 ```cpp
 /* main.cpp */
@@ -678,3 +678,6 @@ model distribution. Distribution specific issues, for example to allow `Agents`
 to move to cells located on other processes, are handled automatically by
 FPMAS, to execute the model independently from the current distribution: the
 mobility and perception fields of `Agents` are never croped.
+
+The [[Grid Cell Extension]] tutorial explains how to assign some behaviors to
+`GridCells`, and how `GridAgents` can interact with them.

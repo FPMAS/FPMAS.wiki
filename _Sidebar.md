@@ -13,4 +13,6 @@
   - [Scheduling and Runtime](/FPMAS/FPMAS/wiki/Agent-Scheduling-And-Runtime)
   - [Interactions](/FPMAS/FPMAS/wiki/Agent-Interactions)
 - [[Spatial Model]]
-  - [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Spatial-Graph)
+  - [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model)
+  - [Grid Based Spatial Model](/FPMAS/FPMAS/wiki/Grid-Based-Spatial-Model)
+  - [Grid Cell Extension](/FPMAS/FPMAS/wiki/Grid-Cell-Extension)

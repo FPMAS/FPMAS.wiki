@@ -4,8 +4,9 @@ Assigning behaviors not only to agents but also to the environment is a common
 practice in the Multi-Agent modeling field. Since `Cells` in FPMAS are
 themselves `Agents`, it is very easy to do so.
 
-The example presented here is largely based on the [[Grid Model]] example, but
-extends the default `GridCell` class to assign a behavior to the environment.
+The example presented here is largely based on the [[Grid Based Spatial Model]]
+example, but extends the default `GridCell` class to assign a behavior to the
+environment.
 
 - [Get Started](#get-started)
 - [Extending the GridCell class](#extending-the-gridcell-class)
@@ -23,9 +24,10 @@ Started]] section.
 
 # Extending the GridCell class
 
-In the [[Grid Model]] example, default ready-to-use `GridCells` was used. Here,
-our objective is to extend the `GridCell` in order to associate it to data
-fields and behaviors, for example to _grow_ a certain value at each time step.
+In the [[Grid Based Spatial Model]] example, default ready-to-use `GridCells`
+was used. Here, our objective is to extend the `GridCell` in order to associate
+it to data fields and behaviors, for example to _grow_ a certain value at each
+time step.
 
 To do so, we need to define a new `GrowingGridCell` as follows, extending the
 `GridCellBase` class:
@@ -119,7 +121,7 @@ type.
 # Building a Grid
 
 The model set up and grid building process is similar to what is explained in
-[[Grid Model]]. But this time, we need to specify that the custom
+[[Grid Based Spatial Model]]. But this time, we need to specify that the custom
 `GrowingGridCell` will be used instead of the default `GridCell`:
 ```cpp
 /* main.cpp */
@@ -398,9 +400,9 @@ int main(int argc, char** argv) {
 # Example Execution
 
 The execution of this example won't be detailed, since it does not add many new
-concepts compared to the example already presented in [[Grid Model]]. Here
-still the terminal output for the execution on two processes, that shows how
-the `GrowingGridCell` behavior is executed:
+concepts compared to the example already presented in [[Grid Based Spatial
+Model]]. Here still the terminal output for the execution on two processes,
+that shows how the `GrowingGridCell` behavior is executed:
 
 <table>
 <tr><th>Rank 0</th><th>Rank 1</th></tr>
@@ -523,8 +525,8 @@ Step 4: [1:10] eats (3,2).</code></pre>
 # Conclusion
 
 This tutorial shows how to assign custom behaviors to `GridCells`, and how
-`GridAgents` can interact with them. Considering the previous [[Grid Model]]
-tutorial, it has now been shown how FPMAS can be used to define generic spatial
-Multi-Agent models and execute them on distributed architectures, while the
-user is not required to directly consider the distributed aspect of the
-problem.
+`GridAgents` can interact with them. Considering the previous [[Grid Based
+Spatial Model]] tutorial, it has now been shown how FPMAS can be used to define
+generic spatial Multi-Agent models and execute them on distributed
+architectures, while the user is not required to directly consider the
+distributed aspect of the problem.

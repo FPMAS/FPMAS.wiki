@@ -31,6 +31,6 @@ are almost fully described by the `api::Model` and `api::SpatialModel`
 interfaces, which documentations are available [here]().
 
 # Table of Contents
-- [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Spatial-Graph-Model)
-- [Grid Based Model](/FPMAS/FPMAS/wiki/Grid-Model)
+- [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model)
+- [Grid Based Spatial Model](/FPMAS/FPMAS/wiki/Grid-Based-Spatial-Model)
 - [Grid Cell Extension](/FPMAS/FPMAS/wiki/Grid-Cell-Extension)
