@@ -18,7 +18,7 @@ features.
 
 # Model Hierarchy
 
-![Model class diagram](figures/diagram.png)
+![Model class diagram](/FPMAS/FPMAS/wiki/spatial-model/figures/diagram.png)
 
 The `api::Model` interface and its implementation usage, `Model`, have already
 been described in the [[Agent Model]] tutorial series. Since `SpatialModels`
