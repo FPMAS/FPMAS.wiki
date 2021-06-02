@@ -419,11 +419,11 @@ represent `GridCells`, and circles represent `GridAgentExamples`. Edge types
 are represented as follow:
 | Color | Layer |
 |-------|-------|
-| <div style="width: 40px; height: 20px; background-color: rgba(123,0,255,1.0)"></div> | `LOCATION` |
-| <div style="width: 40px; height: 20px; background-color: rgba(0,77,255,1.0)"></div> | `MOVE` |
-| <div style="width: 40px; height: 20px; background-color: rgba(0,255,326,1.0)"></div> | `PERCEIVE` |
-| <div style="width: 40px; height: 20px; background-color: rgba(0,255,37,1.0)"></div> | `PERCEPTION` |
-| <div style="width: 40px; height: 20px; background-color: rgba(255,0,191,1.0)"></div> | `CELL_SUCCESSOR` |
+| ![location](FPMAS/FPMAS/wiki/spatial-model/figures/location.png) | `LOCATION` |
+| ![move](FPMAS/FPMAS/wiki/spatial-model/figures/move.png) | `MOVE` |
+| ![perceive](FPMAS/FPMAS/wiki/spatial-model/figures/perceive.png) | `PERCEIVE` |
+| ![perception](FPMAS/FPMAS/wiki/spatial-model/figures/perception.png) | `PERCEPTION` |
+| ![cell_successor](FPMAS/FPMAS/wiki/spatial-model/figures/cell_successor.png) | `CELL_SUCCESSOR` |
 
 #### Step 0
 
