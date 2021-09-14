@@ -82,13 +82,19 @@ class Agent : public SpatialAgent<Agent, GraphCell> {
 		static const GraphRange<> mobility_range;
 		static const GraphRange<> perception_range;
 
-		Agent() : SpatialAgent<Agent, GraphCell>(mobility_range, perception_range) {}
+		FPMAS_MOBILITY_RANGE(mobility_range);
+		FPMAS_PERCEPTION_RANGE(perception_range);
 
 		...
 };
 
 FPMAS_DEFAULT_JSON(Agent)
 ```
+
+The perception and mobility ranges must be specified by overriding the `const
+Range<CellType>& mobilityRange() const` and `const Range<CellType>&
+perceptionRange() const` methods. Alternatively, the `FPMAS_MOBILITY_RANGE()` and
+`FPMAS_PERCEPTION_RANGE()` macros can be used to simplify ranges definitions.
 
 ```cpp
 /* agents.cpp */
@@ -130,7 +136,8 @@ class Agent : public SpatialAgent<Agent, GraphCell> {
 		static const GraphRange<> mobility_range;
 		static const GraphRange<> perception_range;
 
-		Agent() : SpatialAgent<Agent, GraphCell>(mobility_range, perception_range) {}
+		FPMAS_MOBILITY_RANGE(mobility_range);
+		FPMAS_PERCEPTION_RANGE(perception_range);
 
 		void move();
 };
@@ -191,6 +198,10 @@ FPMAS_JSON_SET_UP(AGENT_TYPES);
 
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
+
+	// A custom seed to control graph and agents initialization
+	fpmas::seed(8);
+
 	fpmas::init(argc, argv);
 	{
 		// Defines a default model
@@ -254,6 +265,10 @@ FPMAS_JSON_SET_UP(AGENT_TYPES);
 
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
+
+	// A custom seed to control graph and agents initialization
+	fpmas::seed(8);
+
 	fpmas::init(argc, argv);
 	{
 		// Defines a default model
@@ -274,12 +289,10 @@ int main(int argc, char** argv) {
  * Builds a cell graph
  */
 void init_uniform_graph(SpatialModel<HardSyncMode, GraphCell>& model) {
-	// Random generator
-	fpmas::random::DistributedGenerator<> rd;
 	// Edge count distribution: uniform between 1 and 3
 	fpmas::random::UniformIntDistribution<std::size_t> edge_dist(1, 3);
 	// Graph builder instance
-	DistributedUniformGraphBuilder builder(rd, edge_dist);
+	DistributedUniformGraphBuilder builder(edge_dist);
 
 	// Node builder: used to dynamically instantiate GraphCells on each process
 	DistributedAgentNodeBuilder cell_builder(
@@ -329,16 +342,16 @@ those behaviors can be associated to a regular `AgentGroup` if `SpatialAgents`
 are not required to move, in order to avoid useless `DistributedMoveAlgorithm`
 executions.
 
-> **Important note**
->
-> `moveTo()` operations are **not allowed** in a regular `AgentGroup`, since
-> such operations require the execution of the `DistributedMoveAlgorithm` to be
-> committed.
+#### :rotating_light: Important note :rotating_light:
+
+`moveTo()` operations are **not allowed** in a regular `AgentGroup`, since such
+operations require the execution of the `DistributedMoveAlgorithm` to be
+committed.
 
 #### Example
 
 In this example, a `move_behavior` is defined as a regular `Behavior`,
-corresponding to the `Agent::move` method where the `moveTo()` operation will
+corresponding to the `Agent::move()` method where the `moveTo()` operation will
 be performed. This behavior is then associated to a new `MoveAgentGroup`, and
 we schedule its execution, that implicitly includes the
 `DistributedMoveAlgorithm`.
@@ -361,6 +374,10 @@ void init_uniform_graph(SpatialModel<HardSyncMode, GraphCell>& model);
 
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
+
+	// A custom seed to control graph and agents initialization
+	fpmas::seed(8);
+
 	fpmas::init(argc, argv);
 	{
 		// Defines a default model
@@ -372,7 +389,7 @@ int main(int argc, char** argv) {
 		GraphRange<>::synchronize(model);
 
 		// Defines an agent group
-		fpmas::api::model::MoveAgentGroup<GraphCell>& group
+		MoveAgentGroup<GraphCell>& group
 			= model.buildMoveGroup(GROUP, move_behavior);
 
 		...
@@ -403,7 +420,7 @@ The **distributed** initialization of `SpatialAgents` is based on 3 components:
 
 #### Example
 
-The following example instantiate two user defined `Agents` on uniformly
+The following example instantiates two user defined `Agents` on uniformly
 selected `GraphCells`. The process on which `Agents` are actually instantiated
 depends on the location of the associated `Cell`, but such detail does not need
 to be known by the user.
@@ -428,6 +445,10 @@ void init_uniform_graph(SpatialModel<HardSyncMode, GraphCell>& model);
 
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
+
+	// A custom seed to control graph and agents initialization
+	fpmas::seed(8);
+
 	fpmas::init(argc, argv);
 	{
 		// Defines a default model
@@ -439,7 +460,7 @@ int main(int argc, char** argv) {
 		GraphRange<>::synchronize(model);
 
 		// Defines an agent group
-		fpmas::api::model::MoveAgentGroup<GraphCell>& group
+		MoveAgentGroup<GraphCell>& group
 			= model.buildMoveGroup(GROUP, move_behavior);
 
 		// Builds Agents using a `new Agent` statement
@@ -478,6 +499,13 @@ int main(int argc, char** argv) {
 }
 ...
 ```
+#### :memo: Note
+
+Contrary to the [[Agent Model]] tutorials, here we see the potential of
+distributed and automated agent initialization provided by FPMAS. Here, we
+instantiate 2 agents on the model, **independently of the current process
+count**, so there is not need to consider the distributed aspect of the
+platform to instantiate a `Model`.
 
 # Example Execution
 
@@ -488,57 +516,61 @@ repository for the complete implementation of this example.
 Here is the output on 2 processes:
 <table>
 <tr><th>Rank 0</th><th>Rank 1</th></tr>
-<tr><td><pre><code>Agent [0:5]:
+<tr><td><pre><code>
+Agent [0:5]:
     Step: 0
     Location: [0:4]
     Perceptions: [ ]
 Agent [0:5]:
     Step: 1
-    Location: [1:1]
+    Location: [1:4]
     Perceptions: [ ]
 Agent [0:5]:
     Step: 2
-    Location: [0:2]
-    Perceptions: [ [1:5] ]
+    Location: [1:0]
+    Perceptions: [ ]
 Agent [0:5]:
     Step: 3
     Location: [0:1]
-    Perceptions: [ [1:5] ]
+    Perceptions: [ ]
 Agent [0:5]:
     Step: 4
-    Location: [1:4]
-    Perceptions: [ [1:5] ]</code></pre>
-	</td>
-	<td><pre><code>Agent [1:5]:
+    Location: [0:4]
+    Perceptions: [ [1:5] ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:5]:
     Step: 0
-    Location: [1:4]
+    Location: [1:1]
     Perceptions: [ ]
 Agent [1:5]:
     Step: 1
-    Location: [0:1]
-    Perceptions: [ ]
+    Location: [0:0]
+    Perceptions: [ [0:5] ]
 Agent [1:5]:
     Step: 2
     Location: [1:4]
-    Perceptions: [ ]
+    Perceptions: [ [0:5] ]
 Agent [1:5]:
     Step: 3
-    Location: [0:1]
+    Location: [1:0]
     Perceptions: [ [0:5] ]
 Agent [1:5]:
     Step: 4
-    Location: [1:4]
-    Perceptions: [ [0:5] ]</code></pre>
-	</td>
+    Location: [0:0]
+    Perceptions: [ ]
+</code></pre></td>
 </tr>
 </table>
 
 In order to have a better idea on the `DistributedMoveAlgorithm` behavior and
 the concept of mobility and perception fields, it might be useful to have a
-look at the graph representation of the simulation. Our `Agent` is represented as
-a circle, while `GraphCells` are represented as squares. Node colors are
+look at the graph representation of the simulation. `Agents` are represented as
+circles, while `GraphCells` are represented as squares. Node colors are
 assigned depending on which process each node is located. In consequence, a
-color is implicitly assigned to `LOCAL` nodes of each graph, and other `DISTANT` nodes are represented dashed, with colors assigned to other processes. Moreover, a color is assigned to each edge type:
+color is implicitly assigned to `LOCAL` nodes of each graph, and other
+`DISTANT` nodes are represented dashed, with colors assigned to other
+processes. Moreover, a color is assigned to each edge type:
 | Color | Layer |
 |-------|-------|
 | ![location](/FPMAS/FPMAS/wiki/spatial-model/figures/location.png) | `LOCATION` |
@@ -547,13 +579,17 @@ color is implicitly assigned to `LOCAL` nodes of each graph, and other `DISTANT`
 | ![perception](/FPMAS/FPMAS/wiki/spatial-model/figures/perception.png) | `PERCEPTION` |
 | ![cell_successor](/FPMAS/FPMAS/wiki/spatial-model/figures/cell_successor.png) | `CELL_SUCCESSOR` |
 
-> Note
->
-> The `PERCEIVE` layer defines links between `SpatialAgents` and `Cells`, that
-> mean that a `SpatialAgent` perceive other `SpatialAgents` in the
-> corresponding `Cell`. Then, when some `SpatialAgents` is effectively
-> perceived by an other, a link is added between those agents on the
-> `PERCEPTION` layer.
+#### :memo: Note
+
+The `PERCEIVE` layer defines links between `SpatialAgents` and `Cells`, that
+mean that a `SpatialAgent` perceive other `SpatialAgents` in the corresponding
+`Cell`. Then, when some `SpatialAgents` is effectively perceived by an other, a
+link is added between those agents on the `PERCEPTION` layer.
+
+#### :bulb: Tip
+
+Click on the following graph pictures to explore a dynamic HTML view of the
+graph.
 
 #### Step 0
 
@@ -563,16 +599,18 @@ color is implicitly assigned to `LOCAL` nodes of each graph, and other `DISTANT`
 	<th> Rank 1 </th>
 </tr>
 <tr>
-	<td>
-	<pre><code>Agent [0:5]:
+<td><pre><code>
+Agent [0:5]:
     Step: 0
     Location: [0:4]
-    Perceptions: [ ]</code></pre></td>
-	</td>
-	<td> <pre><code>Agent [1:5]:
+    Perceptions: [ ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:5]:
     Step: 0
-    Location: [1:4]
-    Perceptions: [ ]</code></pre></td>
+    Location: [1:1]
+    Perceptions: [ ]
+</code></pre></td>
 </tr>
 
 <tr>
@@ -592,14 +630,14 @@ color is implicitly assigned to `LOCAL` nodes of each graph, and other `DISTANT`
 </table>
 
 In this example, two `Agents` are initialized: `[0:5]` and `[1:5]`. They are
-respectively located on `GraphCells` `[0:4]` and `[1:4]`.
+respectively located on `GraphCells` `[0:4]` and `[1:1]`.
 
 Analysing the output neighbors on the `CELL_SUCCESSOR` layer for the node
 `[0:4]`, we can see that it's possible, from this `GraphCell`, to move to
-`[1:0]`, `[1:1]` and `[1:3]`, what corresponds to the mobility field (`MOVE`
-layer) of `Agent [0:5]`. Notice that all those cells are located on the other
-process!  Nevertheless, the `DistributedMoveAlgorithm` ensures that those nodes
-are properly accessible on the `MOVE` layer from the `Agent [0:5]`, as
+`[1:4]`, `[0:0]` and `[0:2]`, what corresponds to the mobility field (`MOVE`
+layer) of `Agent [0:5]`. Notice that the cell `[1:4]` is located on the other
+process!  Nevertheless, the `DistributedMoveAlgorithm` ensures that this node
+is properly accessible on the `MOVE` layer from the `Agent [0:5]`, as
 represented on the graph. In the same idea, edges on the `PERCEIVE` layer are
 represented.  Notice that the `Agent` perceives things in its current
 `LOCATION`, while he can't move to its current `LOCATION`, due to our model
@@ -614,15 +652,18 @@ The same considerations hold for `Agent [1:5]`.
 	<th> Rank 1 </th>
 </tr>
 <tr>
-	<td>
-	<pre><code>Agent [0:5]:
+<td><pre><code>
+Agent [0:5]:
     Step: 1
-    Location: [1:1]
-    Perceptions: [ ]</code></pre></td>
-	<td> <pre><code>Agent [1:5]:
+    Location: [1:4]
+    Perceptions: [ ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:5]:
     Step: 1
-    Location: [0:1]
-    Perceptions: [ ]</code></pre></td>
+    Location: [0:0]
+    Perceptions: [ [0:5] ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -640,10 +681,15 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 </table>
 
-- `[0:5]` moved from `[0:4]` to `[1:1]`
-- `[1:5]` moved from `[1:4]` to `[0:1]`
+- `[0:5]` moved from `[0:4]` to `[1:4]`
+- `[1:5]` moved from `[1:1]` to `[0:0]`
 - The perception and mobility fields of each `Agent` have been updated
   accordingly.
+- `[0:5]` is now located on `[1:4]`, that is a `CELL_SUCCESSOR` of `[0:0]`,
+  `LOCATION` of `[1:5]`. In consequence, a `PERCEPTION` link has been built
+  from `[1:5]` to `[0:5]`, so that `[1:5]` now _perceives_ `[0:5]`. Notice that
+  since `[0:0]` is not a `CELL_SUCCESSOR` of `[1:4]`, `[0:5]` does not perceive
+  `[1:5]`.
 
 #### Step 2
 <table>
@@ -652,14 +698,18 @@ The same considerations hold for `Agent [1:5]`.
 	<th> Rank 1 </th>
 </tr>
 <tr>
-	<td><pre><code>Agent [0:5]:
+<td><pre><code>
+Agent [0:5]:
     Step: 2
-    Location: [0:2]
-    Perceptions: [ [1:5] ]</code></pre></td>
-	<td><pre><code>Agent [1:5]:
+    Location: [1:0]
+    Perceptions: [ ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:5]:
     Step: 2
     Location: [1:4]
-    Perceptions: [ ]</code></pre></td>
+    Perceptions: [ [0:5] ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -677,15 +727,11 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 </table>
 
-- `[0:5]` moved from `[1:1]` to `[0:2]`
-- `[1:5]` moved from `[0:1]` to `[1:4]`
+- `[0:5]` moved from `[1:4]` to `[1:0]`
+- `[1:5]` moved from `[0:0]` to `[1:4]`
 - The perception and mobility fields of each `Agent` have been updated
   accordingly.
-- `[1:5]` is now located on `[1:4]`, that is a `CELL_SUCCESSOR` of `[0:2]`,
-  `LOCATION` of `[0:5]`. In consequence, a `PERCEPTION` link has been built
-  from `[0:5]` to `[1:5]`, so that `[0:5]` now _perceives_ `[1:5]`. Notice that
-  since `[0:2]` is not a `CELL_SUCCESSOR` of `[1:4]`, `[1:5]` does not perceive
-  `[0:5]`.
+- `[1:5]` still perceives `[0:5]`
 
 #### Step 3
 <table>
@@ -694,14 +740,18 @@ The same considerations hold for `Agent [1:5]`.
 	<th> Rank 1 </th>
 </tr>
 <tr>
-	<td><pre><code>Agent [0:5]:
+<td><pre><code>
+Agent [0:5]:
     Step: 3
     Location: [0:1]
-    Perceptions: [ [1:5] ]</code></pre></td>
-	<td><pre><code>Agent [1:5]:
+    Perceptions: [ ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:5]:
     Step: 3
-    Location: [0:1]
-    Perceptions: [ [0:5] ]</code></pre></td>
+    Location: [1:0]
+    Perceptions: [ [0:5] ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -719,11 +769,11 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 </table>
 
-- `[1:5]` and `[0:5]` are both located on `[0:1]`
-- Since that by definition `Agents` perceive their current location, `[1:5]`
-  and `[0:5]` are now added to each other's perceptions. Notice that the two
-  `Agents` are still executed on distinct processes, but are allowed to
-  interact, as explained in [[Agent Interactions]].
+- `[0:5]` moved from `[1:0]` to `[0:1]`
+- `[1:5]` moved from `[1:4]` to `[1:0]`
+- The perception and mobility fields of each `Agent` have been updated
+  accordingly.
+- `[1:5]` still perceives `[0:5]`
 
 #### Step 4
 
@@ -733,14 +783,18 @@ The same considerations hold for `Agent [1:5]`.
 	<th> Rank 1 </th>
 </tr>
 <tr>
-	<td><pre><code>Agent [0:5]:
+<td><pre><code>
+Agent [0:5]:
     Step: 4
-    Location: [1:4]
-    Perceptions: [ [1:5] ]</code></pre></td>
-	<td><pre><code>Agent [1:5]:
+    Location: [0:4]
+    Perceptions: [ [1:5] ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:5]:
     Step: 4
-    Location: [1:4]
-    Perceptions: [ [0:5] ]</code></pre></td>
+    Location: [0:0]
+    Perceptions: [ ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -758,7 +812,17 @@ The same considerations hold for `Agent [1:5]`.
 </tr>
 </table>
 
-- Same as before, but on `GraphCell` `[1:4]`
+- `[0:5]` moved from `[0:1]` to `[0:4]`
+- `[1:5]` moved from `[1:0]` to `[0:0]`
+- The perception and mobility fields of each `Agent` have been updated
+  accordingly.
+- `[1:5]` does not perceive `[0:5]` anymore, but `[0:5]` perceives `[1:5]`
+
+#### :memo: About Agent interactions
+
+At each time step, `[0:5]` and `[1:5]` are always executed on distinct
+processes. However, as explained in the [[Agent Interactions]] tutorial, they
+are still allowed to interact and communicate across processes.
 
 # Conclusion
 
@@ -769,12 +833,12 @@ are relatively advanced and not required when working with more abstract models
 of `SpatialModel`, such as the `MoveAgentGroup` definition.
 
 Moreover, notice that no automatic `LoadBalancing` algorithm was used in the
-provided example, in order to simplify the process. In consequence the 5
-`GraphCells` and `Agents` are always executed on the same process, even if the
-model distribution is not optimized. But the interest of FPMAS is that the
-simulation is **always** represented using a generic `DistributedGraph`. In
-consequence, any `LoadBalancing` algorithm can be applied at any time on any
-`SpatialModel` to optimize execution times and communications, for any kind of
-`SpatialModel`. See [Agent Scheduling and
+provided example, in order to simplify the process. In consequence `GraphCells`
+and `Agents` are always executed on the same process, what can have a
+significant impact on performances for bigger models. But the interest of FPMAS
+is that the simulation is **always** represented using a generic
+`DistributedGraph`. In consequence, any `LoadBalancing` algorithm can be
+applied at any time on any `SpatialModel` to optimize execution times and
+communications, for any kind of `SpatialModel`. See [Agent Scheduling and
 Runtime](/FPMAS/FPMAS/wiki/Agent-Scheduling-And-Runtime#load-balancing-job) for
 more information about how to apply a `LoadBalancing` algorithm to the model.
