@@ -15,7 +15,7 @@ The "Reader-Writer Agents" example used in this tutorial is available in the
 
 We [define a project](Get-Started) with two types of agents: `DataAgent` and
 `ReaderWriterAgent`. The basic principle of the `Model` is that `DataAgents`
-will contained some integer fields, on which connected `ReaderWriterAgents`
+will contain some integer data fields, on which connected `ReaderWriterAgents`
 will perform read / write operations.
 
 Here is the `include/agents.h` file:
@@ -75,7 +75,8 @@ class ReaderWriterAgent :
 > Note:
 > All agents implement the common `ReaderWriterBehavior` interface, so that
 > they will all be added to a common group associated to
-> `ReaderWriterBehavior::behavior()`.
+> `ReaderWriterBehavior::behavior()`. See the [[Agent Group]] tutorial for more
+> explanations on this technique.
 
 Execution of `Agents` is set up as follow in the `main.cpp.in` file:
 ```cpp
@@ -86,7 +87,9 @@ using fpmas::synchro::GhostMode;
 using fpmas::synchro::HardSyncMode;
 using fpmas::model::Behavior;
 
-#define SYNC_MODE ${SYNC_MODE}
+#ifndef SYNC_MODE
+#define SYNC_MODE HardSyncMode
+#endif
 
 FPMAS_JSON_SET_UP(AGENT_TYPES);
 
@@ -136,15 +139,17 @@ void print_write_operations_count(fpmas::api::communication::MpiCommunicator& co
 }
 ```
 
-> Notes:
-> - `main.cpp.in` is assumed to be "configured" by CMake to define the
->  `SYNC_MODE` at compile time. See the [complete
->  example](https://github.com/FPMAS/fpmas-examples/tree/master/agent-model/agent-interactions)
->  for more details.
-> - All agents are added to a common `AgentGroup`, to produce more "chaotic"
->  interactions.
-> - The load-balancing operation is scheduled before any `Agent`, to
->  automatically distribute the `Model` initialized on process 0.
+#### :memo: Notes
+- The `SYNC_MODE` parameter can be configured at compile time passing the
+  `-DSYNC_MODE=GhostMode` or `-DSYNC_MODE=HardSyncMode` to `cmake`.  See the
+  [complete
+  example](https://github.com/FPMAS/fpmas-examples/tree/master/agent-model/agent-interactions)
+  for more details.
+- All agents are added to a common `AgentGroup`, to demonstrate the read /
+  write concurrency management: `ReaderWriterAgents` might try to read / write
+  data on `DataAgents` while they are themselves updating their data.
+- The load-balancing operation is scheduled before any `Agent` execution, to
+  automatically distribute the `Model` initialized on process 0.
 
 # Linking Agent
 
@@ -186,12 +191,24 @@ before `Agents` execution. It is very likely that the load-balancing algorithm
 will assign two `Agents` to each process, what produces potential interactions
 across processes.
 
+#### :memo: About Model initialization
+
+Such manual model initialization on process 0 is used for demonstration
+purpose, but is obviously not scalable, and not really user friendly.
+
+FPMAS provides distributed agent initialization algorithms, especially in the
+case of a [[Spatial Model]]. Generic random graph generation algorithms are
+also available
+([DistributedUniformGraphBuilder](https://fpmas.github.io/FPMAS/classfpmas_1_1graph_1_1DistributedUniformGraphBuilder.html),
+[DistributedClusteredGraphBuilder](https://fpmas.github.io/FPMAS/classfpmas_1_1graph_1_1DistributedClusteredGraphBuilder.html)...).
+
 # Read and Acquire Agent's Neighbors
 
-Parallelism requires to manage concurrent access to resources to ensure data
-integrity and consistency along execution. FPMAS `Agents` are not an exception,
-but a groundbreaking FPMAS feature is that concurrent accesses are even allowed
-**transparently across processes** in a **distributed** environment.
+Parallelism requires to manage the concurrent access to resources to ensure
+data integrity and consistency along execution. FPMAS `Agents` are not an
+exception, but a groundbreaking FPMAS feature is that concurrent accesses are
+even allowed **transparently across processes** in a **distributed**
+environment.
 
 ## DataAgent
 
@@ -264,7 +281,7 @@ to enforce the fact that neighbors will be accessed in read-only mode.
 The
 [ReadGuard](https://fpmas.github.io/FPMAS/classfpmas_1_1synchro_1_1ReadGuard.html)
 behavior is similar to the previously explained `AcquireGuard`, except that
-data is accessed is read-only mode. This notably implies that:
+data is accessed in read-only mode. This notably implies that:
 - several processes are allowed to _read_ the `Agent`'s data simultaneously.
 - The `Agent`'s data **can't** be modified.
 
@@ -305,6 +322,9 @@ repository.
 Considering the counters definition, we can sum all the counter values on all
 processes to compare "emitted" and "received" operations. More precisely, the
 difference corresponds to write operations that were **not** committed.
+
+`GhostMode` and `HardSyncMode` results are compared. See the [[Synchronization
+Mode]] tutorial for more information about the definition of those modes.
 
 ## GhostMode
 Here we present an example output of the `Model` for 4 iterations, on 2
