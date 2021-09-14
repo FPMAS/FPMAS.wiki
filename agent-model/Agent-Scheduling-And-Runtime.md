@@ -11,13 +11,17 @@ To achieve this, the following components are used :
 - [Runtime](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1runtime_1_1Runtime.html)
   : used to execute scheduled jobs for a given number of iterations.
 
-More precisely, the `Behavior` of each
-[Agent](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1Agent.html),
+More precisely, the execution of a `Behavior` on each
+[Agent](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1Agent.html)
 is considered as a `Task` (see
 [AgentTask](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1AgentTask.html)).
+
 `Agents` are then organized into
-[Groups](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1AgentGroup.html).
-Each `AgentGroup` is associated to a `Job` containing associated `Tasks` of all
+[AgentGroups](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1model_1_1AgentGroup.html)
+(as seen in the [[Agent Group]] tutorial). A single `Behavior` is associated to
+each `AgentGroup`.
+
+Each `AgentGroup` is thus associated to a `Job` containing `Tasks` for all
 `Agents` in the `Group`.
 
 Custom `Tasks` and `Jobs` can also easily be set up by the user.
@@ -34,39 +38,40 @@ the corresponding extract of the `main.cpp` file :
 ```cpp
 #include "fpmas.h"
 #include "agents.h"
-#include <thread>
-#include <chrono>
 
 using fpmas::synchro::HardSyncMode;
 
-using fpmas::communication::MpiCommunicator;
 using fpmas::model::AgentGroup;
 using fpmas::model::Behavior;
+using fpmas::model::Model;
 
 FPMAS_JSON_SET_UP(Agent1, Agent2);
 FPMAS_DEFINE_GROUPS(G0, G1);
 
 void print_agents(const AgentGroup& group);
 
-Behavior<AgentBase> action_behavior {&AgentBase::action};
-Behavior<Agent1> hello_behavior {&Agent1::hello};
-
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(Agent1, Agent2);
 	fpmas::init(argc, argv);
 	{
-		fpmas::model::Model<HardSyncMode> model;
+		Model<HardSyncMode> model;
 
-		AgentGroup& group_0 = model.buildGroup(G0, action_behavior);
-		AgentGroup& group_1 = model.buildGroup(G1, hello_behavior);
+		Behavior<AgentBehavior1> behavior_1 {&AgentBehavior1::behavior_1};
+		Behavior<Agent1> behavior_0 {&Agent1::behavior_0};
 
-		// Adds an Agent1 and an Agent2 to group_0 on each process
-		group_0.add(new Agent1);
-		group_0.add(new Agent2);
+		AgentGroup& group_0 = model.buildGroup(G0, behavior_0);
+		AgentGroup& group_1 = model.buildGroup(G1, behavior_1);
 
-		// Adds two Agent1 to group_1 on each process
-		group_1.add(new Agent1);
-		group_1.add(new Agent1);
+		Agent1* shared_agent_1 = new Agent1;
+		// Adds two Agent1 to group_0 on each process
+		group_0.add(shared_agent_1); // Belongs to group 0 and 1
+		group_0.add(new Agent1); // Belongs only to group 0
+
+		// Adds an Agent1 and an Agent2 to group_1 on each process
+		group_1.add(shared_agent_1); // Belongs to group 0 and 1
+		group_1.add(new Agent2); // Belongs only to group 1
+
+		...
 	}
 	fpmas::finalize();
 }
@@ -108,25 +113,26 @@ This can be done as follow in the `main.cpp` file :
 ```cpp
 ...
 
-Behavior<AgentBase> action_behavior {&AgentBase::action};
-Behavior<Agent1> goodbye_behavior {&Agent1::goodbye};
-
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(Agent1, Agent2);
 	fpmas::init(argc, argv);
 	{
-		fpmas::model::Model<HardSyncMode> model;
+		Model<HardSyncMode> model;
 
-		AgentGroup& group_0 = model.buildGroup(G0, action_behavior);
-		AgentGroup& group_1 = model.buildGroup(G1, goodbye_behavior);
+		Behavior<AgentBehavior1> behavior_1 {&AgentBehavior1::behavior_1};
+		Behavior<Agent1> behavior_0 {&Agent1::behavior_0};
 
-		// Adds an Agent1 and an Agent2 to group_0 on each process
-		group_0.add(new Agent1);
-		group_0.add(new Agent2);
+		AgentGroup& group_0 = model.buildGroup(G0, behavior_0);
+		AgentGroup& group_1 = model.buildGroup(G1, behavior_1);
 
-		// Adds two Agent1 to group_1 on each process
-		group_1.add(new Agent1);
-		group_1.add(new Agent1);
+		Agent1* shared_agent_1 = new Agent1;
+		// Adds two Agent1 to group_0 on each process
+		group_0.add(shared_agent_1); // Belongs to group 0 and 1
+		group_0.add(new Agent1); // Belongs only to group 0
+
+		// Adds an Agent1 and an Agent2 to group_1 on each process
+		group_1.add(shared_agent_1); // Belongs to group 0 and 1
+		group_1.add(new Agent2); // Belongs only to group 1
 
 		// Executed at 0.1
 		model.scheduler().schedule(0.1, group_0.jobs());
@@ -150,26 +156,26 @@ to ensure data and graph updates before the execution of the next `AgentGroup`.
 Notice that **all the processes** must build the same schedule.
 The previous code would produce the following output:
 ```
-[Agent 1] Agent [0:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Hello from Agent [0:3]
-[Agent 1] Hello from Agent [0:2]
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Hello from Agent [1:3]
-[Agent 1] Hello from Agent [1:2]
-[Agent 1] Agent [0:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Hello from Agent [0:2]
-[Agent 1] Hello from Agent [0:3]
-[Agent 1] Hello from Agent [1:2]
-[Agent 1] Hello from Agent [1:3]
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Agent [0:0] acts.
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Agent [1:0] acts.
+[Agent1] Agent [0:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_1()
+[Agent2] Agent [0:2] executes behavior_1()
+[Agent2] Agent [1:2] executes behavior_1()
+[Agent1] Agent [1:0] executes behavior_1()
+[Agent1] Agent [0:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent2] Agent [0:2] executes behavior_1()
+[Agent1] Agent [0:0] executes behavior_1()
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [1:0] executes behavior_1()
+[Agent2] Agent [1:2] executes behavior_1()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_0()
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [1:0] executes behavior_0()
 ```
 This is not very helpful and quite messy. But FPMAS allows us to schedule
 custom `Jobs`, for example to produce richer outputs or data analysis.
@@ -180,7 +186,7 @@ custom `Jobs`, for example to produce richer outputs or data analysis.
 A `Task` is a simple abstract class that defines a single virtual method :
 - `void Task::run()`
 
-To define a `Task`, the user must extend the `fpmas::api::scheduler::Task` and
+To define a `Task`, the user might extend the `fpmas::api::scheduler::Task` and
 `override` the `run()` method.
 
 The [fpmas::scheduler::detail::LambdaTask]() class can also be used to easily define
@@ -280,11 +286,11 @@ int main(int argc, char** argv) {
 		model.scheduler().schedule(0.2, 2, group_1.jobs());
 
 		// Task to print group_0
-		fpmas::scheduler::detail::LambdaTask print_group_0([&group_0, &model] () {
+		fpmas::scheduler::detail::LambdaTask print_group_0([&group_0] () {
 				print_agents(group_0);
 				});
 		// Task to print group_1
-		fpmas::scheduler::detail::LambdaTask print_group_1([&group_1, &model] () {
+		fpmas::scheduler::detail::LambdaTask print_group_1([&group_1] () {
 				print_agents(group_1);
 				});
 
@@ -310,88 +316,89 @@ processes:
 ```
 
 == TimeStep: 0
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Agent [0:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Hello from Agent [1:3]
-[Agent 1] Hello from Agent [1:2]
-[Agent 1] Hello from Agent [0:3]
-[Agent 1] Hello from Agent [0:2]
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent2] Agent [1:2] executes behavior_1()
+[Agent1] Agent [1:0] executes behavior_1()
+[Agent1] Agent [0:0] executes behavior_1()
+[Agent2] Agent [0:2] executes behavior_1()
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
 
 == TimeStep: 1
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
 
 == TimeStep: 2
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Agent [0:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Hello from Agent [0:2]
-[Agent 1] Hello from Agent [0:3]
-[Agent 1] Hello from Agent [1:2]
-[Agent 1] Hello from Agent [1:3]
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent1] Agent [1:0] executes behavior_1()
+[Agent2] Agent [1:2] executes behavior_1()
+[Agent2] Agent [0:2] executes behavior_1()
+[Agent1] Agent [0:0] executes behavior_1()
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
 
 == TimeStep: 3
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Agent [0:0] acts.
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_0()
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
+
 ```
 
 ## Interpretation
@@ -413,29 +420,37 @@ model.scheduler().schedule(0.3, 1, print_groups_job);
 
 ```
 == TimeStep: 0
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Agent [0:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Hello from Agent [1:3]
-[Agent 1] Hello from Agent [1:2]
-[Agent 1] Hello from Agent [0:3]
-[Agent 1] Hello from Agent [0:2]
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent2] Agent [1:2] executes behavior_1()
+[Agent1] Agent [1:0] executes behavior_1()
+[Agent1] Agent [0:0] executes behavior_1()
+[Agent2] Agent [0:2] executes behavior_1()
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
 ```
+
+Notice how agents `[1:0]` and `[0:0]` execute both `behavior_0()` and
+`behavior_1()` in this time step, since they belong to `group_0` **and**
+`group_1`.
+Moreover, two synchronizations are implicitly performed, after all
+`behavior_0()` executions and after all `behavior_1()`. It is important to
+understand that synchronizations are not performed _at the end of each time
+step_, but at end of each `AgentGroup` execution.
 
 ### TimeStep 1
 - `print_time_step_job` at `1.0` (recurring event with a period of 1)
@@ -446,17 +461,17 @@ Group 1 agents on process 1:
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
 ```
 
 ### TimeStep 2
@@ -468,28 +483,28 @@ Group 1 agents on process 1:
 
 ```
 == TimeStep: 2
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Agent [0:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Hello from Agent [0:2]
-[Agent 1] Hello from Agent [0:3]
-[Agent 1] Hello from Agent [1:2]
-[Agent 1] Hello from Agent [1:3]
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent1] Agent [1:0] executes behavior_1()
+[Agent2] Agent [1:2] executes behavior_1()
+[Agent2] Agent [0:2] executes behavior_1()
+[Agent1] Agent [0:0] executes behavior_1()
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
 ```
 
 ### TimeStep 3
@@ -500,24 +515,24 @@ Group 1 agents on process 1:
 
 ```
 == TimeStep: 3
-[Agent 2] Agent [1:1] acts.
-[Agent 1] Agent [1:0] acts.
-[Agent 2] Agent [0:1] acts.
-[Agent 1] Agent [0:0] acts.
+[Agent1] Agent [1:1] executes behavior_0()
+[Agent1] Agent [1:0] executes behavior_0()
+[Agent1] Agent [0:1] executes behavior_0()
+[Agent1] Agent [0:0] executes behavior_0()
 
 Group 0 agents on process 0:
 - ID: [0:0], Type: 6Agent1
-- ID: [0:1], Type: 6Agent2
+- ID: [0:1], Type: 6Agent1
 Group 0 agents on process 1:
 - ID: [1:0], Type: 6Agent1
-- ID: [1:1], Type: 6Agent2
+- ID: [1:1], Type: 6Agent1
 
 Group 1 agents on process 0:
-- ID: [0:2], Type: 6Agent1
-- ID: [0:3], Type: 6Agent1
+- ID: [0:0], Type: 6Agent1
+- ID: [0:2], Type: 6Agent2
 Group 1 agents on process 1:
-- ID: [1:2], Type: 6Agent1
-- ID: [1:3], Type: 6Agent1
+- ID: [1:0], Type: 6Agent1
+- ID: [1:2], Type: 6Agent2
 ```
 
 # Predefined Jobs
@@ -537,6 +552,10 @@ method.
 // Schedules load-balancing to be executed every 10 TimeSteps
 model.scheduler().schedule(0, 10, model.loadBalancingJob());
 ```
+
+## Model Outputs
+
+> TODO
 
 # Next step
 
