@@ -25,9 +25,9 @@ Started]] section.
 # Extending the GridCell class
 
 In the [[Grid Based Spatial Model]] example, default ready-to-use `GridCells`
-was used. Here, our objective is to extend the `GridCell` in order to associate
-it to data fields and behaviors, for example to _grow_ a certain value at each
-time step.
+was used. Here, our objective is to extend the `GridCell` type in order to
+associate it to data fields and behaviors, for example to _grow_ a certain
+value at each time step.
 
 To do so, we need to define a new `GrowingGridCell` as follows, extending the
 `GridCellBase` class:
@@ -49,6 +49,8 @@ class GrowingGridCell : public GridCellBase<GrowingGridCell> {
 
 It is possible to add data fields and methods to our `GrowingGridCell`:
 ```cpp
+/* agents.h */
+
 #include "fpmas.h"
 
 using namespace fpmas::model;
@@ -115,7 +117,7 @@ void GrowingGridCell::clear() {
 Since our `GrowingGridCell` contains some data fields, it is required to define
 JSON serialization rules, as explained in the [[Agent Serialization]] page.
 
-No other particular restrictions are necessary to define our custom `GridCell`
+No other particular restrictions are necessary to define a custom `GridCell`
 type.
 
 # Building a Grid
@@ -158,8 +160,6 @@ int main(int argc, char** argv) {
 
 The purpose of this example is to assign behaviors to cells. Since
 `GrowingGridCell` are regular FPMAS `Agents`, behaviors can be defined easily.
-For convenience, a `GroupList` can be specified to the
-`VonNeumannGridBuilder::build()` method.
 
 ```cpp
 /* main.cpp */
@@ -206,8 +206,8 @@ int main(int argc, char** argv) {
 }
 ```
 
-Notice that several groups might be created and passed to the `build()` method
-to associate several behaviors to our cells:
+For convenience, a `GroupList` can be specified to the
+`VonNeumannGridBuilder::build()` method:
 ```cpp
 grid_builder.build(model, {g1, g2, ...});
 ```
@@ -260,6 +260,10 @@ const VonNeumannRange<VonNeumannGrid<GrowingGridCell>> EatingGridAgent::percepti
   since the agent does not need to perceive other agents, and the location cell
   is always accessible through the `SpatialAgent::locationCell()`).
 - The `mobility_range` is defined as a `VonNeumannRange` of radius 1.
+- A `MooreGrid` could eventually be used instead of the `VonNeumannGrid`, as
+  explained in the [[Grid Based Spatial Model]] tutorial (even if its useless
+  in this case). In any case, the custom `GrowingGridCell` must be specified as
+  the grid type template argument.
 
 # Grid Agent Behavior
 
@@ -322,7 +326,7 @@ are regular FPMAS agents.
 
 Since the `HardSyncMode` is used, modifications will be committed even if
 `cell` is not executed on the same process than the current agent. Moreover,
-this prevent conflicts since several `EatingGridAgent` might try to
+this prevent conflicts since several `EatingGridAgents` might try to
 simultaneously `clear()` the same `cell`.
 
 `EatingGridAgents` can then be registered and initialized in `main.cpp`:
@@ -407,7 +411,8 @@ that shows how the `GrowingGridCell` behavior is executed:
 <table>
 <tr><th>Rank 0</th><th>Rank 1</th></tr>
 <tr>
-<td><pre><code>Step 0: Growing (0,1) (value: 0)
+<td><pre><code>
+Step 0: Growing (0,1) (value: 0)
 Step 0: Growing (2,0) (value: 0)
 Step 0: Growing (1,1) (value: 0)
 Step 0: Growing (0,2) (value: 0)
@@ -461,9 +466,10 @@ Step 4: Growing (2,1) (value: 4)
 Step 4: Growing (2,2) (value: 4)
 Step 4: Growing (1,2) (value: 1)
 Step 4: [0:9] eats (3,0).
-Step 4: [0:10] eats (0,1).</code></pre>
-</td>
-<td><pre><code>Step 0: Growing (3,1) (value: 0)
+Step 4: [0:10] eats (0,1).
+</code></pre></td>
+<td><pre><code>
+Step 0: Growing (3,1) (value: 0)
 Step 0: Growing (5,0) (value: 0)
 Step 0: Growing (4,1) (value: 0)
 Step 0: Growing (3,2) (value: 0)
@@ -517,8 +523,8 @@ Step 4: Growing (5,1) (value: 4)
 Step 4: Growing (5,2) (value: 4)
 Step 4: Growing (4,2) (value: 3)
 Step 4: [1:9] eats (5,0).
-Step 4: [1:10] eats (3,2).</code></pre>
-</td>
+Step 4: [1:10] eats (3,2).
+</code></pre></td>
 </tr>
 </table>
 
