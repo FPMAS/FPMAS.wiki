@@ -13,7 +13,6 @@ As a `SpatialModel` extension, `GridModels` inherits from `Model` and
   - [Available Ranges](#available-ranges)
 - [GridAgent Behavior](#gridagent-behavior)
 - [GridAgents Initialization](#gridagents-initialization)
-- [Random](#random)
 - [Example Execution](#example-execution)
 - [About Load Balancing](#about-load-balancing)
 - [Conclusion](#conclusion)
@@ -46,7 +45,7 @@ int main(int argc, char** argv) {
 	{
 		// Defines a new GridModel
 		fpmas::model::GridModel<HardSyncMode> model;
-		// Defines a grid builder, that will build a grid of size (8*num_procs)x8
+		// Defines a grid builder, that will build a grid of size (4*num_procs)x4
 		fpmas::model::VonNeumannGridBuilder<> grid_builder(
 				4*model.getMpiCommunicator().getSize(),
 				4
@@ -90,17 +89,24 @@ Notice that:
   communication within the grid, according to `SpatialAgents` located on the
   `Grid`.
 
-#### About the Von Neumann grid
+#### :memo: About grid type
 
-The `VonNeumannGridBuilder` builds a `Grid` so that each `GridCell` has its
-first Von Neuman neighbors as `CELL_SUCCESSORS`. However, as we will see in the
-next sections, it is perfectly possible to builds `GridAgents` with mobility
-and perception ranges corresponding to the Von Neumann or Moore neighborhood of
-any size.
+The `VonNeumannGridBuilder` builds a `Grid` so that each `GridCell` has the 4
+direct Von Neuman neighbors as `CELL_SUCCESSORS`. However, as we will see in
+the next sections, it is perfectly possible to build `GridAgents` with
+mobility and perception ranges corresponding to the Von Neumann or Moore
+neighborhood of any size.
 
-Using different grid shapes might have an impact on performances, but no
-experimentation have been led to prove it yet. In any case, the grid shape
-**does not limit** `GridAgent` perception and mobility fields.
+In order to build a Moore grid, the [`fpmas::model::MooreGridBuilder`]() can be
+used instead of the
+[`fpmas::model::VonNeumannGridBuilder`](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1VonNeumannGridBuilder.html).
+
+Using different grid shapes might have an impact on performances. For example,
+if `MooreRanges` are used, it is recommended to use a `MooreGrid`.
+
+In any case, the grid shape **does not limit** `GridAgent` perception and
+mobility fields.
+
 
 # Defining GridAgents
 
@@ -116,11 +122,11 @@ using namespace fpmas::model;
 
 class GridAgentExample : public GridAgent<GridAgentExample> {
 	private:
-		static MooreRange<VonNeumannGrid<>> range;
+		static const MooreRange<VonNeumannGrid<>> range;
 
 	public:
-		GridAgentExample() : GridAgent<GridAgentExample>(range, range) {}
-
+		FPMAS_MOBILITY_RANGE(range);
+		FPMAS_PERCEPTION_RANGE(range);
 };
 
 FPMAS_DEFAULT_JSON(GridAgentExample);
@@ -130,29 +136,35 @@ FPMAS_DEFAULT_JSON(GridAgentExample);
 
 #include "agents.h"
 
-MooreRange<VonNeumannGrid<>> GridAgentExample::range(2);
+const MooreRange<VonNeumannGrid<>> GridAgentExample::range(1);
 ```
 
-- We define a `static` MooreRange, that will be used by all `GridAgentExample`
-  in the simulation. Notice that each agent is allowed to have its own range,
-  that can differ from others.
+- We define a `static`
+  [`MooreRange`](https://fpmas.github.io/FPMAS/namespacefpmas_1_1model.html#a17376db8bc0f38123bd38394b9603714),
+  that will be used by all `GridAgentExample` in the simulation. Notice that
+  each agent is allowed to have its own range, that can differ from others.
 - This range is used as a mobility **and** perception range. This is not
   required, but convenient for the example.
 - The `VonNeumannGrid<>` parameter must be passed to the `MooreRange`, since
   how the range is dynamically built depends on the current underlying grid
   shape.
-- The Moore range is initialized with a size of 2.
+- The Moore range is initialized with a size of 1.
 
 ## Available Ranges
 
 Two types of grid-based ranges are currently available in FPMAS:
-- `fpmas::model::MooreRange<GridConfig>(unsigned int size)`
-- `fpmas::model::VonNeumannRange<GridConfig>(unsigned int size)`
+- [`fpmas::model::MooreRange<GridConfig>(unsigned int
+  size)`](https://fpmas.github.io/FPMAS/namespacefpmas_1_1model.html#a17376db8bc0f38123bd38394b9603714)
+- [`fpmas::model::VonNeumannRange<GridConfig>(unsigned int
+  size)`](https://fpmas.github.io/FPMAS/namespacefpmas_1_1model.html#abd91eeccf31a7fd158f4e4bca7ce9d0d)
 
-Currently, only the `VonNeumannGrid<>` type is available, and so it should
-always be used as `GridConfig`. However, if a custom `GridCell` type is used,
-it should be specified as the `VonNeumannGrid<>` template parameter. See the
-[[Grid Cell Extension]] page for more information.
+The `GridType` paramete might currently be
+[`VonNeumannGrid<>`](https://fpmas.github.io/FPMAS/namespacefpmas_1_1model.html#a89fbfcfbe02c5c6bd0c2dc8ecdb57a0e)
+or [`MooreGrid<>`]().
+
+If a custom `GridCell` type is used, it should be specified as the
+`VonNeumannGrid<>` or `MooreGrid<>` template parameter. See the [[Grid Cell
+Extension]] page for more information.
 
 # GridAgent behavior
 
@@ -173,7 +185,8 @@ class GridAgentExample : public GridAgent<GridAgentExample> {
 		static MooreRange<VonNeumannGrid<>> range;
 
 	public:
-		GridAgentExample() : GridAgent<GridAgentExample>(range, range) {}
+		FPMAS_MOBILITY_RANGE(range);
+		FPMAS_PERCEPTION_RANGE(range);
 
 		/**
 		 * Agent behavior.
@@ -200,7 +213,9 @@ void GridAgentExample::move() {
 		std::cout << agent->node()->getId() << " ";
 	std::cout << "]" << std::endl;
 	
-	// Gets GraphCells currently in the agent mobility field
+	// Gets GraphCells currently in the agent mobility field.
+	// In this examples, this represents the 8 Moore neighbor cells, and the
+	// current location cell.
 	auto mobility_field = this->mobilityField();
 
 	// Selects a random GridCell from the mobility field
@@ -214,7 +229,9 @@ Main concepts exposed here have already been explained in the [Graph Based
 Spatial Model page](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model#move-behavior).
 
 A few specificities are worth mentioning:
-- `GridCells` are located in the environment using a `DiscretePoint`, that can be accessed thanks to the `location()` method.
+- [`GridCells`](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1GridCell.html)
+  are located in the environment using a `DiscretePoint`, that can be accessed
+  thanks to the `location()` method.
 - Here, the `moveTo(GridCell* cell)` method is used. However, `GridAgents` can
   also move using the `moveTo(DiscretePoint point)` method, where point is the
   location of a `GridCell` contained in the `mobilityField()`.
@@ -229,11 +246,13 @@ A few specificities are worth mentioning:
   `Cell` according to the `SpatialAgentMapping`, properly initializing the
   location of each `SpatialAgent`
 
-> Note:
->
-> Thanks to the generic aspect of `SpatialModels`, the initialization process
-> is the same for grid based models and [Graph Based
-Spatial Models](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model#spatial-agents-initialization).
+#### :memo: Note
+
+Thanks to the generic aspect of `SpatialModels`, the initialization process is
+the same for grid based models and [Graph Based Spatial
+Models](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model#spatial-agents-initialization).
+
+## Example
 
 ```cpp
 /* main.cpp */
@@ -244,6 +263,7 @@ Spatial Models](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model#spatial-agents-initi
 
 FPMAS_JSON_SET_UP(AGENT_TYPES);
 
+using namespace fpmas::model;
 using fpmas::synchro::HardSyncMode;
 
 FPMAS_DEFINE_GROUPS(MOVE);
@@ -264,7 +284,7 @@ int main(int argc, char** argv) {
 		grid_builder.build(model);
 
 		// GridAgentExample behavior
-		fpmas::model::Behavior<GridAgentExample> move_behavior {
+		Behavior<GridAgentExample> move_behavior {
 			&GridAgentExample::move
 		};
 		// Builds a new MoveAgentGroup associated to move_behavior
@@ -277,7 +297,8 @@ int main(int argc, char** argv) {
 				);
 		// Build agent instances with a `new GridAgentExample` statement
 		DefaultSpatialAgentFactory<GridAgentExample> factory;
-		// Initializes GridAgentExamples on the grid (distributed process)
+		// Initializes GridAgentExamples on the grid (distributed process).
+		// All agents are automatically added to the move_group.
 		GridAgentBuilder<>().build(
 				model, {move_group}, factory, mapping
 				);
@@ -292,36 +313,6 @@ int main(int argc, char** argv) {
 }
 ```
 
-# Random
-
-- The static method `RandomNeighbors::seed()` allows to seed the random
-  generator used to randomly select or shuffle agent neighbors. Agent neighbors
-  selection includes the random selection of a `GridCell` in the
-  `mobilityField()`, or the selection of agents in the `perceptions()` set.
-  Calling this method is optional: a default seed is used otherwise.
-  ```cpp
-	int main(int argc, char** argv) {
-		fpmas::init(argc, argv);
-		FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES);
-		{
-			// Used to seed the global random neighbors selection
-			RandomNeighbors::seed(5489);
-			...
-		}
-	}
-  ```
-
-- Random agent initialization on the grid can be seeded thanks to the last
-  parameter of the `UniformGridAgentMapping` (optional):
-  ```cpp
-	UniformGridAgentMapping mapping(
-		grid_builder.width(), grid_builder.height(), // Grid size
-		2*model.getMpiCommunicator().getSize(), // Agent count
-		12345 // Random seed
-	);
-  ```
-
-
 # Example Execution
 Even if the previous example can run as presented here, we added some useful
 outputs that won't be described in this tutorial. See the [fpmas-examples]()
@@ -331,86 +322,90 @@ Here is the output on 2 processes:
 
 <table>
 <tr><th>Rank 0</th><th>Rank 1</th></tr>
-<tr><td><pre><code>Agent [0:16]:
-    Step: 0
-    Location: (2,0)
-    Perceptions: [ ]
-Agent [0:17]:
-    Step: 0
-    Location: (0,1)
-    Perceptions: [ ]
-Agent [0:17]:
-    Step: 1
-    Location: (0,1)
-    Perceptions: [ ]
+<tr><td><pre><code>
 Agent [0:16]:
-    Step: 1
-    Location: (3,0)
-    Perceptions: [ ]
-Agent [0:16]:
-    Step: 2
-    Location: (3,0)
-    Perceptions: [ ]
-Agent [0:17]:
-    Step: 2
+    Step: 0
     Location: (1,0)
     Perceptions: [ ]
+Agent [0:17]:
+    Step: 0
+    Location: (3,2)
+    Perceptions: [ [1:16] ]
 Agent [0:16]:
-    Step: 3
-    Location: (4,0)
+    Step: 1
+    Location: (0,0)
     Perceptions: [ ]
 Agent [0:17]:
-    Step: 3
+    Step: 1
+    Location: (3,1)
+    Perceptions: [ ]
+Agent [0:16]:
+    Step: 2
     Location: (0,1)
     Perceptions: [ ]
 Agent [0:17]:
-    Step: 4
-    Location: (1,1)
+    Step: 2
+    Location: (4,0)
+    Perceptions: [ ]
+Agent [0:16]:
+    Step: 3
+    Location: (1,2)
+    Perceptions: [ ]
+Agent [0:17]:
+    Step: 3
+    Location: (4,1)
     Perceptions: [ ]
 Agent [0:16]:
     Step: 4
-    Location: (5,1)
-    Perceptions: [ [1:17] [1:16] ]</code></pre></td>
-<td><pre><code>Agent [1:16]:
+    Location: (1,2)
+    Perceptions: [ ]
+Agent [0:17]:
+    Step: 4
+    Location: (4,2)
+    Perceptions: [ [1:16] ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:16]:
     Step: 0
+    Location: (4,3)
+    Perceptions: [ [0:17] ]
+Agent [1:17]:
+    Step: 0
+    Location: (7,3)
+    Perceptions: [ ]
+Agent [1:17]:
+    Step: 1
+    Location: (6,3)
+    Perceptions: [ [1:16] ]
+Agent [1:16]:
+    Step: 1
+    Location: (5,2)
+    Perceptions: [ [1:17] ]
+Agent [1:16]:
+    Step: 2
     Location: (6,1)
-    Perceptions: [ ]
-Agent [1:17]:
-    Step: 0
-    Location: (5,3)
-    Perceptions: [ ]
-Agent [1:17]:
-    Step: 1
-    Location: (5,3)
-    Perceptions: [ ]
-Agent [1:16]:
-    Step: 1
-    Location: (7,2)
-    Perceptions: [ ]
-Agent [1:16]:
-    Step: 2
-    Location: (7,2)
-    Perceptions: [ ]
+    Perceptions: [ [1:17] ]
 Agent [1:17]:
     Step: 2
-    Location: (5,3)
-    Perceptions: [ ]
+    Location: (5,2)
+    Perceptions: [ [1:16] ]
 Agent [1:16]:
     Step: 3
     Location: (6,2)
     Perceptions: [ [1:17] ]
 Agent [1:17]:
     Step: 3
-    Location: (5,3)
+    Location: (6,3)
     Perceptions: [ [1:16] ]
 Agent [1:17]:
     Step: 4
-    Location: (5,2)
-    Perceptions: [ [0:16] [1:16] ]
+    Location: (6,3)
+    Perceptions: [ [1:16] ]
 Agent [1:16]:
     Step: 4
-    Location: (6,2)
-    Perceptions: [ [0:16] [1:17] ]</code></pre></td>
+    Location: (5,3)
+    Perceptions: [ [0:17] [1:17] ]
+</code></pre></td>
 </tr>
 </table>
 
@@ -425,6 +420,18 @@ are represented as follow:
 | ![perception](/FPMAS/FPMAS/wiki/spatial-model/figures/perception.png) | `PERCEPTION` |
 | ![cell_successor](/FPMAS/FPMAS/wiki/spatial-model/figures/cell_successor.png) | `CELL_SUCCESSOR` |
 
+#### :memo: Note
+
+The `PERCEIVE` layer defines links between `SpatialAgents` and `Cells`, that
+mean that a `SpatialAgent` perceive other `SpatialAgents` in the corresponding
+`Cell`. Then, when some `SpatialAgents` is effectively perceived by an other, a
+link is added between those agents on the `PERCEPTION` layer.
+
+#### :bulb: Tip
+
+Click on the following graph pictures to explore a dynamic HTML view of the
+graph.
+
 #### Step 0
 
 <table>
@@ -433,22 +440,26 @@ are represented as follow:
 	<th> Rank 1 </th>
 </tr>
 <tr>
-<td><pre><code>Agent [0:16]:
+<td><pre><code>
+Agent [0:16]:
     Step: 0
-    Location: (2,0)
+    Location: (1,0)
     Perceptions: [ ]
 Agent [0:17]:
     Step: 0
-    Location: (0,1)
-    Perceptions: [ ]</code></pre></td>
-<td><pre><code>Agent [1:16]:
+    Location: (3,2)
+    Perceptions: [ [1:16] ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:16]:
     Step: 0
-    Location: (6,1)
-    Perceptions: [ ]
+    Location: (4,3)
+    Perceptions: [ [0:17] ]
 Agent [1:17]:
     Step: 0
-    Location: (5,3)
-    Perceptions: [ ]</code></pre></td>
+    Location: (7,3)
+    Perceptions: [ ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -469,10 +480,17 @@ Agent [1:17]:
 In this example, the automatically built Moore range shaped mobility and
 perception fields, of size 1, are visible.
 
-> Note
->
-> The terminal output shows locations as grid coordinates (e.g. `(5, 3)`) while
-> nodes ids are represented on the graph (e.g. `[1, 13]`).
+The terminal output shows locations as grid coordinates (e.g. `(5, 3)`) while
+nodes ids are represented on the graph (e.g. `[1, 13]`).
+
+- From process 0, the agent `[0:17]` notably perceives 3 cells located on the
+  other process. The agent `[1:16]`, located in one of those cells, is
+  automatically imported and added to the agent perceptions.
+- From process 1, the agent `[0:17]` is automatically imported and added to the
+  agent `[1:16]` perceptions.
+
+Those agents are thus allowes to interact and communicate, as explained in the
+[[Agent Interactions]] tutorial.
 
 #### Step 1
 
@@ -482,22 +500,26 @@ perception fields, of size 1, are visible.
 	<th> Rank 1 </th>
 </tr>
 <tr>
-<td><pre><code>Agent [0:17]:
-    Step: 1
-    Location: (0,1)
-    Perceptions: [ ]
+<td><pre><code>
 Agent [0:16]:
     Step: 1
-    Location: (3,0)
-    Perceptions: [ ]</code></pre></td>
-<td><pre><code>Agent [1:17]:
-    Step: 1
-    Location: (5,3)
+    Location: (0,0)
     Perceptions: [ ]
+Agent [0:17]:
+    Step: 1
+    Location: (3,1)
+    Perceptions: [ ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:17]:
+    Step: 1
+    Location: (6,3)
+    Perceptions: [ [1:16] ]
 Agent [1:16]:
     Step: 1
-    Location: (7,2)
-    Perceptions: [ ]</code></pre></td>
+    Location: (5,2)
+    Perceptions: [ [1:17] ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -515,9 +537,11 @@ Agent [1:16]:
 </tr>
 </table>
 
-- Agents moved, and their perceptions and mobility fields were automatically
-updated. Notice that agent `[1, 16]` perceives two grid cells located on the
-other process.
+- On process 1, agents `[1:16]` and `[1:17]` perceives each other. It is
+  interesting to note that even if this time the two agents are LOCAL, the
+  same formalism is used to represent _perceptions_, what allows an agent to
+  transtransparently interact with an other, independently of the process on
+  which it is actually executed.
 
 #### Step 2
 <table>
@@ -526,22 +550,26 @@ other process.
 	<th> Rank 1 </th>
 </tr>
 <tr>
-<td><pre><code>Agent [0:16]:
+<td><pre><code>
+Agent [0:16]:
     Step: 2
-    Location: (3,0)
+    Location: (0,1)
     Perceptions: [ ]
 Agent [0:17]:
     Step: 2
-    Location: (1,0)
-    Perceptions: [ ]</code></pre></td>
-<td><pre><code>Agent [1:16]:
-    Step: 2
-    Location: (7,2)
+    Location: (4,0)
     Perceptions: [ ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:16]:
+    Step: 2
+    Location: (6,1)
+    Perceptions: [ [1:17] ]
 Agent [1:17]:
     Step: 2
-    Location: (5,3)
-    Perceptions: [ ]</code></pre></td>
+    Location: (5,2)
+    Perceptions: [ [1:16] ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -559,6 +587,11 @@ Agent [1:17]:
 </tr>
 </table>
 
+- Agent `[0:17]` is now located on a DISTANT `GridCell`, owned by process 1. But
+  this is not a problem, since required `GridCells` are automatically imported
+  to process 0 to properly build mobility and perception fields, that are **not
+  croped**.
+
 #### Step 3
 <table>
 <tr>
@@ -566,22 +599,26 @@ Agent [1:17]:
 	<th> Rank 1 </th>
 </tr>
 <tr>
-<td><pre><code>Agent [0:16]:
+<td><pre><code>
+Agent [0:16]:
     Step: 3
-    Location: (4,0)
+    Location: (1,2)
     Perceptions: [ ]
 Agent [0:17]:
     Step: 3
-    Location: (0,1)
-    Perceptions: [ ]</code></pre></td>
-<td><pre><code>Agent [1:16]:
+    Location: (4,1)
+    Perceptions: [ ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:16]:
     Step: 3
     Location: (6,2)
     Perceptions: [ [1:17] ]
 Agent [1:17]:
     Step: 3
-    Location: (5,3)
-    Perceptions: [ [1:16] ]</code></pre></td>
+    Location: (6,3)
+    Perceptions: [ [1:16] ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -599,13 +636,6 @@ Agent [1:17]:
 </tr>
 </table>
 
-- `[1, 16]` is now located on a DISTANT `GridCell`, owned by process 1. But
-  this is not a problem, since required `GridCells` are automatically imported
-  to process 0 to properly build mobility and perception fields, that are **not
-  croped**.
-- Agents `[1, 16]` and `[1, 17]` are added to each other perceptions set, since
-  their are now located on each other perception field.
-
 #### Step 4
 <table>
 <tr>
@@ -613,22 +643,26 @@ Agent [1:17]:
 	<th> Rank 1 </th>
 </tr>
 <tr>
-<td><pre><code>Agent [0:17]:
-    Step: 4
-    Location: (1,1)
-    Perceptions: [ ]
+<td><pre><code>
 Agent [0:16]:
     Step: 4
-    Location: (5,1)
-    Perceptions: [ [1:17] [1:16] ]</code></pre></td>
-<td><pre><code>Agent [1:17]:
+    Location: (1,2)
+    Perceptions: [ ]
+Agent [0:17]:
     Step: 4
-    Location: (5,2)
-    Perceptions: [ [0:16] [1:16] ]
+    Location: (4,2)
+    Perceptions: [ [1:16] ]
+</code></pre></td>
+<td><pre><code>
+Agent [1:17]:
+    Step: 4
+    Location: (6,3)
+    Perceptions: [ [1:16] ]
 Agent [1:16]:
     Step: 4
-    Location: (6,2)
-    Perceptions: [ [0:16] [1:17] ]</code></pre></td>
+    Location: (5,3)
+    Perceptions: [ [0:17] [1:17] ]
+</code></pre></td>
 </tr>
 <tr>
 	<td>
@@ -646,14 +680,9 @@ Agent [1:16]:
 </tr>
 </table>
 
-- `[0,16]` continues to move to `GridCells` located on process 1. This is
-  perfectly allowed and unbiased, since from the point of view of the `Agent`
-  there is absolutely no difference between `GridCells` on the LOCAL process or
-  on any other DISTANT process, as long as they belong to its mobility field.
-- Moreover, `[0,16]`, still executed on process 0, now perceives agents
-  `[1,16]` and `[1,17]`, even if they are executed on the other process. FPMAS
-  still allow them to interact, as described in the [[Agent Interactions]]
-  page.
+- `[0:17]`, located on a DISTANT cell, perceives a DISTANT agent.
+- `[1:16]` perceives `[0:17]`, that is DISTANT, and `[1:17]`, that is LOCAL,
+  but from it can seamlessly interact with them.
 
 # About Load Balancing
 

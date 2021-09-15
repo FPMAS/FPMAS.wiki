@@ -199,9 +199,6 @@ FPMAS_JSON_SET_UP(AGENT_TYPES);
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
 
-	// A custom seed to control graph and agents initialization
-	fpmas::seed(8);
-
 	fpmas::init(argc, argv);
 	{
 		// Defines a default model
@@ -265,9 +262,6 @@ FPMAS_JSON_SET_UP(AGENT_TYPES);
 
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
-
-	// A custom seed to control graph and agents initialization
-	fpmas::seed(8);
 
 	fpmas::init(argc, argv);
 	{
@@ -375,9 +369,6 @@ void init_uniform_graph(SpatialModel<HardSyncMode, GraphCell>& model);
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
 
-	// A custom seed to control graph and agents initialization
-	fpmas::seed(8);
-
 	fpmas::init(argc, argv);
 	{
 		// Defines a default model
@@ -446,9 +437,6 @@ void init_uniform_graph(SpatialModel<HardSyncMode, GraphCell>& model);
 int main(int argc, char** argv) {
 	FPMAS_REGISTER_AGENT_TYPES(AGENT_TYPES)
 
-	// A custom seed to control graph and agents initialization
-	fpmas::seed(8);
-
 	fpmas::init(argc, argv);
 	{
 		// Defines a default model
@@ -469,8 +457,7 @@ int main(int argc, char** argv) {
 		fpmas::model::UniformAgentMapping mapping(
 				model.getMpiCommunicator(), // MPI communicator
 				model.cellGroup(), // Available cells
-				2, // Number of agents to initialize
-				8ul // Some random seed
+				2 // Number of agents to initialize
 				);
 		// SpatialAgentBuilder algorithm
 		fpmas::model::SpatialAgentBuilder<GraphCell> agent_builder;
