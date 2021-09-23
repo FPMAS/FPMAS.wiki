@@ -24,6 +24,7 @@ The [[Distributed Graph]] and [[Agent Model]] guides are independent. The [[Agen
   - [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model)
   - [Grid Based Spatial Model](/FPMAS/FPMAS/wiki/Grid-Based-Spatial-Model)
   - [Grid Cell Extension](/FPMAS/FPMAS/wiki/Grid-Cell-Extension)
+- [[Random]]
 
 # See Also
 - Brief platform description and installation instructions: [main GitHub page](https://github.com/FPMAS/FPMAS)
