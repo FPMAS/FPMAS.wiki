@@ -15,15 +15,18 @@ The [[Distributed Graph]] and [[Agent Model]] guides are independent. The [[Agen
   - [[Synchronization Mode]]
   - [[Load Balancing]]
 - [[Agent Model]]
-  - [Get Started](/FPMAS/FPMAS/wiki/Agent-Get-Started)
-  - [Serializarion](/FPMAS/FPMAS/wiki/Agent-Serialization)
+  - [[Get Started|Agent Get Started]]
+  - [[Serialization|Agent Serialization]]
   - [[Agent Group]]
-  - [Scheduling and Runtime](/FPMAS/FPMAS/wiki/Agent-Scheduling-And-Runtime)
-  - [Interactions](/FPMAS/FPMAS/wiki/Agent-Interactions)
+  - [[Scheduling and Runtime|Agent Scheduling And Runtime]]
+  - [[Interactions|Agent Interactions]]
 - [[Spatial Model]]
-  - [Graph Based Spatial Model](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model)
-  - [Grid Based Spatial Model](/FPMAS/FPMAS/wiki/Grid-Based-Spatial-Model)
-  - [Grid Cell Extension](/FPMAS/FPMAS/wiki/Grid-Cell-Extension)
+  - [[Graph Based Spatial Model]]
+  - [[Grid Based Spatial Model]]
+  - [[Grid Cell Extension]]
+- [[Output]]
+  - [[Json Output]]
+  - [[Csv Output]]
 - [[Random]]
 
 # See Also
