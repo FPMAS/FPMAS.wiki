@@ -22,7 +22,7 @@ The examples used in this tutorial are set up as follows, in a single `cpp` file
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP();
+FPMAS_DEFAULT_JSON_SET_UP();
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -55,7 +55,7 @@ as any other generator.
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP();
+FPMAS_DEFAULT_JSON_SET_UP();
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -180,7 +180,7 @@ non-deterministic anyway.
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP();
+FPMAS_DEFAULT_JSON_SET_UP();
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -341,7 +341,7 @@ generator.
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP();
+FPMAS_DEFAULT_JSON_SET_UP();
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);

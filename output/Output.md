@@ -46,7 +46,7 @@ modifications without the need of being redefined:
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP();
+FPMAS_DEFAULT_JSON_SET_UP();
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -87,7 +87,7 @@ A simple output stream to send data to `std::cout`.
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP()
+FPMAS_DEFAULT_JSON_SET_UP()
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -113,7 +113,7 @@ A simple output stream to send data to an `std::string`.
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP()
+FPMAS_DEFAULT_JSON_SET_UP()
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -149,7 +149,7 @@ notably useful:
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP()
+FPMAS_DEFAULT_JSON_SET_UP()
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -200,7 +200,7 @@ In consequence, a new file is opened each time an output is performed on the
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP()
+FPMAS_DEFAULT_JSON_SET_UP()
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);
@@ -289,7 +289,7 @@ serialization techniques, that are likely to be more useful.
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP();
+FPMAS_DEFAULT_JSON_SET_UP();
 
 int main(int argc, char** argv) {
 	fpmas::init(argc, argv);

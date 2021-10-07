@@ -47,7 +47,7 @@ variables by reference and ensure that the latest data is fetched when the
 ```cpp
 #include "fpmas.h"
 
-FPMAS_JSON_SET_UP();
+FPMAS_DEFAULT_JSON_SET_UP();
 
 
 static fpmas::random::DistributedGenerator<> gen;
