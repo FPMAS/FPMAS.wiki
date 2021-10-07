@@ -21,7 +21,7 @@ cmake_minimum_required(VERSION 3.10)
 
 project(fpmas-get-started)
 
-find_package(fpmas 1.0 REQUIRED)
+find_package(fpmas 1.2 REQUIRED)
 ```
 
 ### Project initialization
