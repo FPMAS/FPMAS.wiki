@@ -174,11 +174,14 @@ void build_model(fpmas::model::Model<SYNC_MODE>& model, fpmas::api::model::Agent
 	for(int i = 0; i < model.getMpiCommunicator().getSize(); i++) {
 		group.add(new DataAgent(0, 0));
 	}
+	std::vector<fpmas::api::model::Agent*> data_agents = group.agents();
+
 	for(int i = 0; i < model.getMpiCommunicator().getSize(); i++) {
 		auto* rw_agent = new ReaderWriterAgent;
 		// Add rw_agent to the group BEFORE linking it
 		group.add(rw_agent);
-		for(auto* data_agent : group.agents()) {
+
+		for(auto* data_agent : data_agents) {
 			model.link(rw_agent, data_agent, RW_TO_DATA);
 		}
 	}
@@ -323,8 +326,9 @@ Considering the counters definition, we can sum all the counter values on all
 processes to compare "emitted" and "received" operations. More precisely, the
 difference corresponds to write operations that were **not** committed.
 
-`GhostMode` and `HardSyncMode` results are compared. See the [[Synchronization
-Mode]] tutorial for more information about the definition of those modes.
+`GhostMode` and `HardSyncMode` results are compared. See the
+[[Synchronization Mode]] tutorial for more information about the definition of
+those modes.
 
 ## GhostMode
 Here we present an example output of the `Model` for 4 iterations, on 2

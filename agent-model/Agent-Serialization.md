@@ -182,7 +182,7 @@ preserved across processes.
 
 FPMAS_JSON_SET_UP(Agent)
 
-using fpmas::communication::MpiCommunicator;
+using fpmas::api::communication::MpiCommunicator;
 using fpmas::model::Model;
 using fpmas::synchro::HardSyncMode;
 using fpmas::model::AgentGroup;
@@ -198,7 +198,7 @@ void print_agents(const AgentGroup& group, int rank) {
 	nlohmann::json json_agents = nlohmann::json::array();
 	// Pushes (and serizalizes) agents into the json array
 	for(auto agent : group.agents())
-		json_agents.push_back(*agent);
+		json_agents.push_back(agent->node()->data());
 	// Prints
 	std::cout << "[Proc " << rank << "] Agents :" << std::endl;
 	std::cout << json_agents.dump(4) << std::endl;

@@ -125,9 +125,9 @@ FPMAS_DEFAULT_JSON(Agent1);
 #include "agents.h"
 
 void Agent1::behavior_0() {
-	std::cout << "[Agent 1] Hello from Agent "
+	std::cout << "[Agent1] Agent "
 		<< FPMAS_C_STR(this->node()->getId())
-		<< std::endl;
+		<< " executes behavior_0()" << std::endl;
 }
 
 ...
@@ -184,16 +184,22 @@ And consider the following implementations:
 
 ...
 
-void Agent1::action() {
-	std::cout << "[Agent 1] Agent "
-		<< FPMAS_C_STR(this->node()->getId()) << " acts."
-		<< std::endl;
+void Agent1::behavior_0() {
+	std::cout << "[Agent1] Agent "
+		<< FPMAS_C_STR(this->node()->getId())
+		<< " executes behavior_0()" << std::endl;
 }
 
-void Agent2::action() {
-	std::cout << "[Agent 2] Agent "
-		<< FPMAS_C_STR(this->node()->getId()) << " acts."
-		<< std::endl;
+void Agent1::behavior_1() {
+	std::cout << "[Agent1] Agent "
+		<< FPMAS_C_STR(this->node()->getId())
+		<< " executes behavior_1()" << std::endl;
+}
+
+void Agent2::behavior_1() {
+	std::cout << "[Agent2] Agent "
+		<< FPMAS_C_STR(this->node()->getId())
+		<< " executes behavior_1()" << std::endl;
 }
 ```
 It is now possible to define a `Behavior` associated to the `behavior_1()` method:
