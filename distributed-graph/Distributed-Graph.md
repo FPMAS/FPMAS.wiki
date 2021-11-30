@@ -9,4 +9,4 @@ processors.
 - [[Dynamic Distributed Graph Management]]
 - [[Data Synchronization]]
 - [[Synchronization Mode]]
-- [[Load Balancing]]
+- [[Graph Load Balancing]]

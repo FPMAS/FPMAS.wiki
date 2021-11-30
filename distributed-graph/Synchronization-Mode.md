@@ -329,4 +329,4 @@ need to apply the termination algorithm again in this last method.
 # Next Step
 
 The last important feature of the `DistributedGraph` is the automatic
-[[Load Balancing]].
+[[Graph Load Balancing]].

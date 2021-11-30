@@ -1,4 +1,4 @@
-# Load Balancing
+# Graph Load Balancing
 
 Automatic Load-Balancing is a critical feature to enable efficiency on
 distributed computing resources. The main problem is that, since the global
