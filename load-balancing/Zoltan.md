@@ -2,10 +2,10 @@
 
 [Zoltan](https://github.com/sandialabs/Zoltan) is a distributed graph
 partitioning library. The purpose of graph partitioning is to balance the total
-node weight on each process while minimizing communications across processes.
+node weight on each process while minimizing communication across processes.
 
 `Zoltan` can be applied to an FPMAS model thanks to the
-[ZoltanLoadBalancing](https://fpmas.github.io/FPMAS/) class. Since this
+[ZoltanLoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1graph_1_1ZoltanLoadBalancing.html) class. Since this
 algorithm works on the global set of nodes without any distinction on the
 actual node content, it can be applied natively on any FPMAS model. A few
 specific examples are presented below to illustrate the algorithm usage and
@@ -17,7 +17,7 @@ processes when dynamically computing new partitions.
 # Table of Contents
 - [Graph Based Model](#graph-based-model)
 - [Spatial Graph Model](#spatial-graph-model)
-- [Grid Based Model](#grid-based-model)
+- [Grid Model](#grid-model)
 - [Edge and Node weights (advanced)](#edge-and-node-weights-(advanced))
 
 # Graph Based Model
@@ -121,7 +121,7 @@ repository](https://github.com/FPMAS/fpmas-examples/tree/master/load-balancing),
 shows the Zoltan usage for a spatial graph based model. In this type of models,
 Agents are moving on a Cell network. The current location of an agent is
 represented by a link on the `LOCATION` layer. The Cell network is an arbitrary
-graph, linked on the `CELL_SUCCESSOR` layer. See [Spatial-Model] for more
+graph, linked on the `CELL_SUCCESSOR` layer. See [[Spatial-Model]] for more
 information.
 
 For the purpose of the example, Agents are not really moving in the graph. But
@@ -132,7 +132,7 @@ are concentrated on a part of the space, keeping the graph balanced among
 processes.
 
 Zoltan can be applied to the global graph, even if this does **not guarantee**
-that each Agent is located on the same process than its location.
+that each Agent is located on the same process than its location `Cell`.
 
 ```cpp
 #include "fpmas.h"
@@ -270,7 +270,7 @@ int main(int argc, char** argv) {
 Even if a generic graph load balancing algorithm such as Zoltan is not the most
 intuitive choice to partition a grid based environment, since Grid models are
 a subset of Graph based spatial model, it is still possible to apply Zoltan to
-them. In the case of uniform agent partitionning, the [[Grid Load Balancing]].
+them. In the case of uniform agent partitioning, experimental and theoretical results show that the [[Grid Load Balancing]] is generally more efficient.
 However, the Zoltan load balancing can be useful when Agents are concentrated
 on specific places of the environment. As with the spatial graph cases, there
 is **no guarantee** that Agents will be located on the same process as their
