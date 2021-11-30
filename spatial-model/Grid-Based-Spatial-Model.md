@@ -68,12 +68,12 @@ The previous code generates the following `Grid` on 2 processes.
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/grid.0.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/grid.0.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/grid.0.png" alt="Grid Model Example, rank 0">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/grid.1.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/grid.1.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/grid.1.png" alt="Grid Model Example, rank 1">
 	</a>
 	</td>
@@ -463,13 +463,13 @@ Agent [1:17]:
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.0.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.0.0.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.0.png" alt="Grid Example, rank
 		0, step 0">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.0.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.1.0.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.0.png" alt="Grid Example, rank
 		1, step 0">
 	</a>
@@ -523,13 +523,13 @@ Agent [1:16]:
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.1.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.1.0.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.1.png" alt="Grid Example, rank
 		0, step 1">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.1.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.1.1.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.1.png" alt="Grid Example, rank
 		1, step 1">
 	</a>
@@ -573,13 +573,13 @@ Agent [1:17]:
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.2.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.0.2.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.2.png" alt="Grid Example, rank
 		0, step 2">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.2.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.1.2.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.2.png" alt="Grid Example, rank
 		1, step 2">
 	</a>
@@ -622,13 +622,13 @@ Agent [1:17]:
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.3.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.0.3.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.3.png" alt="Grid Example, rank
 		0, step 3">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.3.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.1.3.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.3.png" alt="Grid Example, rank
 		1, step 3">
 	</a>
@@ -666,13 +666,13 @@ Agent [1:16]:
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.4.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.0.4.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.0.4.png" alt="Grid Example, rank
 		0, step 4">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.4.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/spatial-model/grid/graph.1.4.html">
 		<img src="/FPMAS/FPMAS/wiki/spatial-model/figures/grid/graph.1.4.png" alt="Grid Example, rank
 		1, step 4">
 	</a>
