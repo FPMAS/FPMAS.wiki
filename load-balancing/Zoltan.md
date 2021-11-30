@@ -85,9 +85,9 @@ int main(int argc, char** argv) {
 
 Running the example on 4 processes might produce the following partitioning:
 <table>
-<tr> <th colspan=2> Global Graph </tr>
+<tr> <th colspan=2> Global Graph </th> </tr>
 <tr> <td colspan=2> 
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-graph/zoltan-graph.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.png" alt="Zoltan global Graph Example">
 	</a>
 </td></tr>
@@ -97,12 +97,12 @@ Running the example on 4 processes might produce the following partitioning:
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.0.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-graph/zoltan-graph.0.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.0.png" alt="Zoltan Graph Example, rank 0">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.1.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-graph/zoltan-graph.1.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.1.png" alt="Zoltan Graph Example, rank 1">
 	</a>
 	</td>
@@ -113,12 +113,12 @@ Running the example on 4 processes might produce the following partitioning:
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.2.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-graph/zoltan-graph.2.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.2.png" alt="Zoltan Graph Example, rank 2">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.3.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-graph/zoltan-graph.3.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-graph/zoltan-graph.3.png" alt="Zoltan Graph Example, rank 3">
 	</a>
 	</td>
@@ -236,9 +236,9 @@ int main(int argc, char** argv) {
 ```
 
 <table>
-<tr> <th colspan=2> Global Graph </tr>
+<tr> <th colspan=2> Global Graph </th> </tr>
 <tr> <td colspan=2> 
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-spatial-graph/zoltan-spatial-graph.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.png" alt="Zoltan global Spatial Graph Example">
 	</a>
 </td></tr>
@@ -248,12 +248,12 @@ int main(int argc, char** argv) {
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.0.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-spatial-graph/zoltan-spatial-graph.0.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.0.png" alt="Zoltan Spatial Graph Example, rank 0">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.1.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-spatial-graph/zoltan-spatial-graph.1.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.1.png" alt="Zoltan Spatial Graph Example, rank 1">
 	</a>
 	</td>
@@ -264,12 +264,12 @@ int main(int argc, char** argv) {
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.2.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-spatial-graph/zoltan-spatial-graph.2.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.2.png" alt="Zoltan Spatial Graph Example, rank 2">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.3.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-spatial-graph/zoltan-spatial-graph.3.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-spatial-graph/zoltan-spatial-graph.3.png" alt="Zoltan Spatial Graph Example, rank 3">
 	</a>
 	</td>
@@ -294,9 +294,9 @@ shows the Zoltan usage for a grid based model. For the purpose of the example,
 no behavior is associated to Agents, so they don't really move on the grid.
 
 <table>
-<tr> <th colspan=2> Global Graph </tr>
+<tr> <th colspan=2> Global Graph </th> </tr>
 <tr> <td colspan=2> 
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-grid/zoltan-grid.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.png" alt="Zoltan global Grid Example">
 	</a>
 </td></tr>
@@ -306,12 +306,12 @@ no behavior is associated to Agents, so they don't really move on the grid.
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.0.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-grid/zoltan-grid.0.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.0.png" alt="Zoltan Grid Example, rank 0">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.1.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-grid/zoltan-grid.1.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.1.png" alt="Zoltan Grid Example, rank 1">
 	</a>
 	</td>
@@ -322,12 +322,12 @@ no behavior is associated to Agents, so they don't really move on the grid.
 </tr>
 <tr>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.2.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-grid/zoltan-grid.2.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.2.png" alt="Zoltan Grid Example, rank 2">
 	</a>
 	</td>
 	<td>
-	<a href="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.3.html">
+	<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/zoltan-grid/zoltan-grid.3.html">
 		<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/zoltan-grid/zoltan-grid.3.png" alt="Zoltan Grid Example, rank 3">
 	</a>
 	</td>
