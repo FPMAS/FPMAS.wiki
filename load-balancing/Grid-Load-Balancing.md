@@ -37,6 +37,29 @@ the actual neighborhood of the `Agent`. As a reminder, FPMAS always
 ensures that the `Cell` neighborhood and `Agent` perceptions are always
 preserved, even if they are all `DISTANT`.
 
+___
+<table>
+<tr><th> Rank 0 </th><th> Rank 1 </th></tr>
+<tr>
+<td>
+<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/grid-load-balancing/beyond_frontier.0.html">
+<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/grid-load-balancing/beyond_frontier.0.png" alt="Agent Beyond Frontier Example, rank 0">
+</a>
+</td>
+<td>
+<a href="https://fpmas.github.io/FPMAS/figures/load-balancing/grid-load-balancing/beyond_frontier.1.html">
+<img src="/FPMAS/FPMAS/wiki/load-balancing/figures/grid-load-balancing/beyond_frontier.1.png" alt="Agent Beyond Frontier Example, rank 1">
+</a>
+</td>
+</tr>
+</table>
+
+In this example, an `Agent` moved toward the frontier of the
+process 0. It can't be migrated to process 1 until
+`GridLoadBalancing` is called. However, its neighborhood is preserved so it can
+still move, access `Cells` data or perceive `Agents` in neighboring `Cells`.
+___
+
 A classical example is the application of the `GridLoadBalancing` algorithm at
 each simulation tick. In this case, `Agents` are automatically migrated to the
 process that owns their new location `Cell` once they cross the border of the

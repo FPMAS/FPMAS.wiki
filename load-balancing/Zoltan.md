@@ -6,21 +6,41 @@ node weight on each process while minimizing communication across processes.
 
 `Zoltan` can be applied to an FPMAS model thanks to the
 [ZoltanLoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1graph_1_1ZoltanLoadBalancing.html)
-class. Since this algorithm works on the global set of nodes without any
-distinction on the actual node content, it can be applied natively on any FPMAS
-model. A few specific examples are presented below to illustrate the algorithm
-usage and results.
+class.
 
-Moreover, the Zoltan algorithm takes into account the migration costs between
-processes when dynamically computing new partitions.
+A specificity of the Zoltan algorithm is that it can take into account the
+migration costs between processes when dynamically computing new partitions.
 
 # Table of Contents
+
+- [Performances and Use Case](#performances-and-use-case)
 - [API](#api)
 - [Examples](#examples)
   - [Graph Based Model](#graph-based-model)
   - [Spatial Graph Model](#spatial-graph-model)
   - [Grid Model](#grid-model)
 - [Edge and Node weights (advanced)](#edge-and-node-weights-(advanced))
+
+
+# Performance and Use Case
+
+Since this algorithm works on the global set of nodes without any distinction
+on the actual node content, it can be applied natively on **any FPMAS model**.
+A few specific examples are presented below to illustrate the algorithm usage
+and results.
+
+However, even if Zoltan provides an high quality load balancing for any model,
+its computation time is relatively heavy, especially when the algorithm is
+applied at each iteration.
+
+Zoltan is still the best choice for purely graph based models (FPMAS does not
+really provide other solutions for those models anyway), especially if the
+model graph is static: in this case, Zoltan only needs to be applied at the
+beginning of the simulation so its execution cost does not have much impact.
+
+However, for `SpatialModels` or `GridModels`, [[Cell Load Balancing]] or [[Grid
+Load Balancing]] might be more efficient in some cases.
+
 
 # API
 The
@@ -152,14 +172,14 @@ Running the example on 4 processes might produce the following partitioning:
 The following example, available in the [fpmas-examples
 repository](https://github.com/FPMAS/fpmas-examples/tree/master/load-balancing),
 shows the Zoltan usage for a spatial graph based model. In this type of models,
-Agents are moving on a Cell network. The current location of an agent is
+`Agents` are moving on a Cell network. The current location of an agent is
 represented by a link on the `LOCATION` layer. The Cell network is an arbitrary
 graph, linked on the `CELL_SUCCESSOR` layer. See [[Spatial-Model]] for more
 information.
 
-For the purpose of the example, Agents are not really moving in the graph. But
+For the purpose of the example, `Agents` are not really moving in the graph. But
 in a real world example, Zoltan can be applied dynamically to balance the graph
-as Agents move during the simulation. Since Zoltan is a generic graph
+as `Agents` move during the simulation. Since Zoltan is a generic graph
 partitioning algorithm, it can efficiently deal with simulations where agents
 are concentrated on a part of the space, keeping the graph balanced among
 processes.
@@ -305,15 +325,15 @@ intuitive choice to partition a grid based environment, since Grid models are a
 subset of Graph based spatial model, it is still possible to apply Zoltan to
 them. In the case of uniform agent partitioning, experimental and theoretical
 results show that the [[Grid Load Balancing]] is generally more efficient.
-However, the Zoltan load balancing can be useful when Agents are concentrated
+However, the Zoltan load balancing can be useful when `Agents` are concentrated
 on specific places of the environment. As with the spatial graph cases, there
-is **no guarantee** that Agents will be located on the same process as their
+is **no guarantee** that `Agents` will be located on the same process as their
 location Cell.
 
 The following example, available in the [fpmas-examples
 repository](https://github.com/FPMAS/fpmas-examples/tree/master/load-balancing),
 shows the Zoltan usage for a grid based model. For the purpose of the example,
-no behavior is associated to Agents, so they don't really move on the grid.
+no behavior is associated to `Agents`, so they don't really move on the grid.
 
 <table>
 <tr> <th colspan=2> Global Graph </th> </tr>
@@ -394,9 +414,9 @@ arbitrary unit usage to specify weights, as long as all nodes use the same unit
 and all edges uses the same potentially unrelated unit.
 
 The node weight is very application dependent, and depends on the relative
-complexity of Agents. For example, a weight of `0.0` might be associated to all
+complexity of `Agents`. For example, a weight of `0.0` might be associated to all
 Cells if no specific behavior are associated to cells, while the default weight
-is preserved for Agents. The Agent weights might also be proportional to the
+is preserved for `Agents`. The Agent weights might also be proportional to the
 number of `Behaviors` scheduled at each iteration of the model.
 
 It might be intuitive to think that communication time along edges are
