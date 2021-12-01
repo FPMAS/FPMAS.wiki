@@ -4,8 +4,8 @@ The
 [CellLoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1CellLoadBalancing.html)
 is not a load balancing algorithm on its own, but relies on an other
 [LoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1LoadBalancing.html)
-implementation, for example, [[Zoltan]].  It can be applied on any [[Spatial
-Model]]. The principle of the algorithm is to apply the underlying algorithm
+implementation, for example, [[Zoltan]].  It can be applied on any [[Spatial Model]].
+The principle of the algorithm is to apply the underlying algorithm
 only to the `Cell` network. `Agents` are then partitionned so that they are
 assigned to the same process as their location `Cell`.
 
@@ -21,11 +21,12 @@ their location `Cell` neighborhood.
 
 # Table of Contents
 
-# API
 - [API](#api)
 - [Examples](#examples)
   - [Spatial Graph Model](#spatial-graph-model)
   - [Grid Model](#grid-model)
+
+# API
 
 The
 [CellLoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1CellLoadBalancing.html)
@@ -50,8 +51,8 @@ CellLoadBalancing(
 
 The following examples use the `ZoltanLoadBalancing` as the underlying
 `CellLoadBalancing` algorithm, since its currently the only relevant load
-balancing algorithm to apply only to cells. But keep in mind the Zoltan usage
-is not a `CellLoadBalancing` requirement.
+balancing algorithm to apply only to cells. But keep in mind that the Zoltan
+usage is not a `CellLoadBalancing` requirement.
 
 ## Spatial Graph Model
 
