@@ -19,10 +19,12 @@ is an intuitive load balancing algorithm that can be applied to `GridModels`
 `Cells` are partitioned according to their position in space, splitting the
 environment as a 2D grid.
 
-Example partitioning for 16 processes:
-
+___
 ![Example Grid
 Partitioning](/FPMAS/FPMAS/wiki/load-balancing/figures/grid-load-balancing/16_process_partitioning.png)
+
+Example partitioning for 16 processes.
+___
 
 Each part of the space is then implicitly associated to a process, so that all
 `Cells` and `Agents` of each part are associated to the same process.
