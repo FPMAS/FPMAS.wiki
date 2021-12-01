@@ -12,18 +12,18 @@ environment as a 2D grid.
 Example partitioning for 16 processes:
 
 ![Example Grid
-Partitioning](figures/grid-load-balancing/16_process_partitioning.png)
+Partitioning](/FPMAS/FPMAS/wiki/load-balancing/figures/grid-load-balancing/16_process_partitioning.png)
 
 Each part of the space is then implicitly associated to a process, so that all
 `Cells` and `Agents` of each part are associated to the same process.
 
 However, the `GridLoadBalancing` algorithm can be applied at any user defined
 time period, as any other FPMAS `LoadBalancing` algorithm. In consequence, when
-`Agent` moves, they can go "across the borders" of the local `Cells` while
+`Agents` move, they can go "across the borders" of the local `Cells` while
 still being executed on the same process, what might be inefficient since the
 `Agent` is no longer executed on the same process as its location `Cell`, what
 might moreover produce interactions with other `DISTANT` `Agents` located in
-the actual neighborhood of the `Agent`. However, notice that FPMAS always
+the actual neighborhood of the `Agent`. As a reminder, FPMAS always
 ensures that the `Cell` neighborhood and `Agent` perceptions are always
 preserved, even if they are all `DISTANT`.
 
@@ -46,8 +46,8 @@ when applied at each simulation tick.
 The `GridLoadBalancing` is very efficient to partition grid based models where
 `Agents` are distributed **uniformly** in the environment and interact only
 with agents in their neighborhood. In this case, the algorithm produces a
-very good load balancing while minimizing communications (since the
-interactions only occurs across borders, and border sizes are minimized).
+very good load balancing while minimizing communications (since
+`DISTANT` interactions only occur across borders, and border sizes are minimized).
 Moreover, the `GridLoadBalancing` algorithm execution time is negligible
 compared to [[Zoltan]] for example. On such models, it has even been
 experimentally observed that `Zoltan` tend to partition the environment the
@@ -68,7 +68,7 @@ The following example, available in the [fpmas-examples
 repository](https://github.com/FPMAS/fpmas-examples/tree/master/load-balancing),
 presents a `GridLoadBalancing` usage. This is the same example on which
 [Zoltan](Zoltan#grid-model) and
-[CellLoadBalancing](Cell-Load-Balancing#grid-model) was already applied, so
+[CellLoadBalancing](Cell-Load-Balancing#grid-model) were already applied, so
 results can be compared.
 
 ```cpp
@@ -176,7 +176,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-Compared to [[Zoltan]] or [[CellLoadBalancing]], `Agents` and `Cells` are
+Compared to [[Zoltan]] or [[Cell Load Balancing]], `Agents` and `Cells` are
 automatically "clustered" on each process. Also notice that compared to Repast
 HPC, there is no need to manually specify which part of the environment is
 represented on each process and no additional synchronization is needed: all of
