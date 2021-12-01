@@ -13,5 +13,18 @@ algorithms are available for the same model type, the choice must be done by
 the user, generally to maximize performances for the implemented model. This
 guide however provides some guideline to perform the best choice.
 
+# Algorithms compatibility
+
+The following table summarizes the currently available load balancing
+algorithms compatibility. See each tutorial for detailed explanations.
+
+| | Generic Graph Based Model | Spatial Graph Model | Grid Model |
+|-|---------------------------|---------------------|------------|
+| [[Zoltan]] | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| [[Cell Load Balancing]] | :x: | :heavy_check_mark: | :heavy_check_mark: |
+| [[Grid Load Balancing]] | :x: | :x: | :heavy_check_mark: |
+
 # Table of Contents
-- [Zoltan](/FPMAS/FPMAS/wiki/Zoltan)
+- [[Zoltan]]
+- [[Cell Load Balancing]]
+- [[Grid Load Balancing]]

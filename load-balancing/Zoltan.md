@@ -15,17 +15,39 @@ Moreover, the Zoltan algorithm takes into account the migration costs between
 processes when dynamically computing new partitions.
 
 # Table of Contents
-- [Graph Based Model](#graph-based-model)
-- [Spatial Graph Model](#spatial-graph-model)
-- [Grid Model](#grid-model)
+- [API](#api)
+- [Examples](#examples)
+  - [Graph Based Model](#graph-based-model)
+  - [Spatial Graph Model](#spatial-graph-model)
+  - [Grid Model](#grid-model)
 - [Edge and Node weights (advanced)](#edge-and-node-weights-(advanced))
 
-#### :bulb: Tip
+# API
+The
+[ZoltanLoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1graph_1_1ZoltanLoadBalancing.html)
+constructor is defined as follows:
+```cpp
+ZoltanLoadBalancing(
+	fpmas::communication::MpiCommunicatorBase& comm,
+	int lb_period = 1
+)
+```
+- `comm`: MPI communicator implementation, that provides access to a concrete
+	`MPI_Comm` instance, e.g. `fpmas::communication::WORLD` (a generic
+	`api::communication::MpiCommunicator` instance such as
+	`model.getMpiCommunicator()` can't be passed to Zoltan)
+- `lb_period`: The period, in simulation ticks, at which Zoltan will be
+	applied. This is only an indication used by Zoltan to optimize dynamic
+	load-balancing. This is **not** related to the scheduling of the algorithm
+	performed with the `model.scheduler()` (see example below).
 
-In the following examples, click on the graph pictures to explore a dynamic
-HTML view of the graph, that notably includes information about edge types.
+# Examples
+> :bulb: Tip
+>
+> In the following examples, click on the graph pictures to explore a dynamic
+> HTML view of the graph, that notably includes information about edge types.
 
-# Graph Based Model
+## Graph Based Model
 
 The following example, available in the [fpmas-examples
 repository](https://github.com/FPMAS/fpmas-examples/tree/master/load-balancing),
@@ -125,7 +147,7 @@ Running the example on 4 processes might produce the following partitioning:
 </tr>
 </table>
 
-# Spatial Graph Model
+## Spatial Graph Model
 
 The following example, available in the [fpmas-examples
 repository](https://github.com/FPMAS/fpmas-examples/tree/master/load-balancing),
@@ -276,7 +298,7 @@ int main(int argc, char** argv) {
 </tr>
 </table>
 
-# Grid Model
+## Grid Model
 
 Even if a generic graph load balancing algorithm such as Zoltan is not the most
 intuitive choice to partition a grid based environment, since Grid models are a

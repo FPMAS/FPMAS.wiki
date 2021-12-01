@@ -17,6 +17,8 @@
   - [[Grid Cell Extension]]
 - [[Load Balancing]]
   - [[Zoltan]]
+  - [[Cell Load Balancing]]
+  - [[Grid Load Balancing]]
 - [[Output]]
   - [[Json Output]]
   - [[Csv Output]]
