@@ -6,6 +6,16 @@ is an intuitive load balancing algorithm that can be applied to `GridModels`
 (with default or user defined `Cells`, see [[Grid Based Spatial Model]] and
 [[Grid Cell Extension]]).
 
+# Table of Contents
+
+- [Description](#description)
+- [Performances and Use Case](#performances-and-use-case)
+- [API](#api)
+- [Examples](#examples)
+  - [Grid Model](#grid-model)
+
+# Description
+
 `Cells` are partitioned according to their position in space, splitting the
 environment as a 2D grid.
 
@@ -59,6 +69,23 @@ can however be more efficient on models where `Agents` are not distributed
 uniformly on the environment (e.g. flock models, or ants foraging food at
 discrete places), or when there are links with geographically distant `Agents`
 (e.g. a contact list).
+
+# API
+
+The
+[GridLoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1GridLoadBalancing.html)
+constructor is defined as follows:
+```cpp
+GridLoadBalancing(
+	long int width, long int height,
+	fpmas::api::communication::MpiCommunicator& comm
+	)
+```
+- `width` / `height`: Grid size. Likely the same as passed to a `GridBuilder`
+  (see [[Grid Based Spatial Model]])
+- `comm`: MPI communicator, e.g. `fpmas::communication::WORLD` or
+  `model.getMpiCommunicator()`
+
 
 # Example
 
