@@ -18,7 +18,7 @@ guide however provides some guideline to perform the best choice.
 The following table summarizes the currently available load balancing
 algorithms compatibility. See each tutorial for detailed explanations.
 
-| | Generic Graph Based Model | Spatial Graph Model | Grid Model |
+| | [Generic Graph Based Model](/FPMAS/FPMAS/wiki/Agent-Model) | [Spatial Graph Model](/FPMAS/FPMAS/wiki/Graph-Based-Spatial-Model) | [Grid Model](/FPMAS/FPMAS/wiki/Grid-Based-Spatial-Model) |
 |-|---------------------------|---------------------|------------|
 | [[Zoltan]] | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | [[Cell Load Balancing]] | :x: | :heavy_check_mark: | :heavy_check_mark: |
