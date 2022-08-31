@@ -366,7 +366,7 @@ The `DistributedCsvOutput` specification is based on the same concept as the
 `CsvOutput`, but each field type specification must be wrapped using a `DistOp`
 operation:
 ```cpp
-fpmas::io::CsvOutput<DistOp<T1>, DistOp<T2>, ..., DistOp<Tn>> csv_output(
+fpmas::io::DistributedCsvOutput<DistOp<T1>, DistOp<T2>, ..., DistOp<Tn>> csv_output(
     mpi_communicator, root, output_stream,
     {"t1", [&t1] -> T1 () {return t1;}},
     {"t2", [&t2] -> T2 () {return t2;}},
