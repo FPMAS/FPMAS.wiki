@@ -27,6 +27,7 @@ The [[Distributed Graph]] and [[Agent Model]] guides are independent. The [[Agen
 - [[Load Balancing]]
   - [[Zoltan]]
   - [[Cell Load Balancing]]
+  - [[Static Cell Load Balancing]]
   - [[Grid Load Balancing]]
 - [[Output]]
   - [[Json Output]]

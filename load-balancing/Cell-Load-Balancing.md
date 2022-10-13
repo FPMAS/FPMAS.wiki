@@ -4,10 +4,10 @@ The
 [CellLoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1model_1_1CellLoadBalancing.html)
 is not a load balancing algorithm on its own, but relies on an other
 [LoadBalancing](https://fpmas.github.io/FPMAS/classfpmas_1_1api_1_1graph_1_1LoadBalancing.html)
-implementation, for example, [[Zoltan]]. It can be applied on any [[Spatial
-Model]]. The principle of the algorithm is to apply the underlying algorithm
-only to the `Cell` network. `Agents` are then partitionned so that they are
-assigned to the same process as their location `Cell`.
+implementation, for example, [[Zoltan]]. It can be applied on any [[Spatial Model]].
+The principle of the algorithm is to apply the underlying algorithm only to the
+`Cell` network. `Agents` are then partitionned so that they are assigned to the
+same process as their location `Cell`.
 
 When the underlying algorithm is applied, the weight of all `Agents` located in a
 `Cell` is temporarily added to the location `Cell` weight, so that `Agents` are still
@@ -31,7 +31,11 @@ in their location `Cell` neighborhood. In the case of `SpatialModels`, if
 `ZoltanLoadBalancing` is used as the underlying algorithm, it produces results
 as much as good as [[Zoltan]] with a better execution time. However, for
 `GridModels`, the [[Grid Load Balancing]] is still more efficient for uniform
-models.
+models. Since the load balancing algorithm is dynamically applied to the cells,
+the `CellLoadBalancing` is suitable for cases where the `Cell` network is
+dynamic, or when the distribution of `SpatialAgent` is not uniform. If the
+`Cell` network is static and the distribution of `SpatialAgent`s is uniform, the
+[[Static Cell Load Balancing]] will probably be much more efficient.
 
 
 # API
