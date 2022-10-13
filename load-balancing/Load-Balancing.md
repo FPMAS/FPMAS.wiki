@@ -28,4 +28,5 @@ algorithms compatibility. See each tutorial for detailed explanations.
 # Table of Contents
 - [[Zoltan]]
 - [[Cell Load Balancing]]
+- [[Static Cell Load Balancing]]
 - [[Grid Load Balancing]]
